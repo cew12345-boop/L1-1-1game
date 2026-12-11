@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="sticker">
+<title>圖書館小當家：書插小精靈大冒險</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  /* Sticker style tokens */
+  --background: #fef7ff;
+  --surface-container-low: #ffffff;
+  --surface-container: #f8eef8;
+  --surface-container-high: #f2e8f2;
+  --on-surface: #2e1a28;
+  --on-surface-variant: #604868;
+  --outline: #907898;
+  --outline-variant: #dcc8e0;
+  --primary: #c2207f;
+  --on-primary: #ffffff;
+  --primary-container: #f080c0;
+  --on-primary-container: #2e1a28;
+  --secondary: #7c52aa;
+  --on-secondary: #ffffff;
+  --secondary-container: #ede0fa;
+  --tertiary: #0096cc;
+  --tertiary-container: #dff5fd;
+  --error: #c53030;
+  --on-error: #ffffff;
+  --data-1: #c2207f;
+  --data-2: #7c52aa;
+  --data-3: #0096cc;
+  --data-4: #d96a00;
+  --data-context: #c8b8d0;
+
+  /* Shared semantic & foundation tokens */
+  --positive: #157f4b;
+  --positive-bg: #e3f8ec;
+  --warning: #b45309;
+  --warning-bg: #fef3dc;
+  --focus: #c2207f;
+
+  /* Fonts */
+  --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+  --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+  --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+  /* Type scale (Narrative) */
+  --display-size: clamp(1.85rem, 1.25rem + 2.4vw, 3rem);
+  --headline-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.95rem);
+  --subhead-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+  --body-size: clamp(1.05rem, 1rem + 0.25vw, 1.1875rem);
+  --label-size: clamp(0.78rem, 0.75rem + 0.15vw, 0.875rem);
+
+  /* Shape & effects */
+  --rounded: 1.15rem;
+  --rounded-lg: 2rem;
+  --rounded-full: 9999px;
+  --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.18);
+  --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.3);
+  --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
+  --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+  --shadow-green: 0 4px 16px rgb(21 127 75 / 0.16);
+  --pop-scale: scale(1.03);
+  --lift: translateY(-4px);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Right-side vertical Zhuyin */
+.zy {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0.04em 0.08em 0.12em 0.02em;
+  line-height: 1.25;
+}
+.zy-ch {
+  display: inline-block;
+}
+.zy-bp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.38em;
+  line-height: 1.02;
+  margin-left: 0.1em;
+  padding-right: 0.35em;
+  color: inherit;
+  opacity: 0.86;
+  font-weight: 500;
+  position: relative;
+  letter-spacing: 0;
+  user-select: none;
+}
+.zy-ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.zy-dt {
+  font-size: 0.9em;
+  line-height: 0.55;
+  margin-bottom: 0.12em;
+}
+.zy-tm {
+  position: absolute;
+  right: -0.15em;
+  bottom: 0.05em;
+  font-size: 0.95em;
+  line-height: 1;
+}
+.zy-gap {
+  display: inline-block;
+  width: 0.15em;
+}
+
+/* Layout */
+.page-shell {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+.page-shell * { min-width: 0; }
+
+/* Hero */
+.hero-panel {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+.kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--secondary);
+  color: var(--secondary);
+  font-size: var(--label-size);
+  font-weight: 700;
+  background: var(--surface-container-low);
+}
+.display {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--display-size);
+  line-height: 1.35;
+  margin: 0 0 var(--space-md);
+  color: var(--on-surface);
+}
+.display em {
+  font-style: normal;
+  color: var(--primary);
+}
+.lede {
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-lg);
+  max-width: 62ch;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Buttons & Focus */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-full);
+  border: none;
+  font-size: var(--body-size);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.btn:hover:not(:disabled) { transform: var(--pop-scale); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+.btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  box-shadow: var(--shadow-grape);
+}
+.btn-quiet {
+  background: var(--surface-container);
+  color: var(--primary);
+}
+.btn-speak {
+  background: var(--tertiary-container);
+  color: var(--on-surface);
+  border: 2px solid var(--tertiary);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--label-size);
+  box-shadow: var(--shadow-sky);
+}
+.btn-speak.speaking {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* Star Adventure Bar */
+.adventure-bar {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-grape);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+.star-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.star-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: var(--label-size);
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+}
+.star-pill:hover { transform: var(--pop-scale); }
+.star-pill.earned {
+  background: var(--warning-bg);
+  color: var(--on-surface);
+  border-color: var(--data-4);
+}
+.star-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--tertiary);
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+/* Section Cards */
+.stage-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.stage-card:nth-of-type(3n+2) { box-shadow: var(--shadow-sky); }
+.stage-card:nth-of-type(3n+3) { box-shadow: var(--shadow-grape); }
+
+.stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+.stage-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 900;
+  margin: var(--space-xs) 0 0;
+  line-height: 1.4;
+}
+.stage-title em { font-style: normal; color: var(--primary); }
+
+/* Content Grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.info-tile {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.info-tile.highlight-sky { background: var(--tertiary-container); }
+.info-tile.highlight-grape { background: var(--secondary-container); }
+.info-tile h3 {
+  margin: 0;
+  font-size: var(--subhead-size);
+  font-weight: 800;
+  color: var(--on-surface);
+}
+.info-tile p, .info-tile ul {
+  margin: 0;
+  color: var(--on-surface-variant);
+}
+.clean-list {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Interactive Quiz & Activities */
+.quiz-box {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: var(--space-sm);
+  min-height: 56px;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.option-btn:hover { transform: var(--lift); box-shadow: var(--shadow-pink); }
+.option-btn.correct {
+  background: var(--positive-bg);
+  border-color: var(--positive);
+  color: var(--on-surface);
+}
+.option-btn.try-again {
+  background: var(--warning-bg);
+  border-color: var(--warning);
+  color: var(--on-surface);
+}
+
+.feedback-banner {
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.feedback-banner.show { display: flex; }
+.feedback-banner.ok { background: var(--positive-bg); color: var(--positive); }
+.feedback-banner.hint { background: var(--warning-bg); color: var(--warning); }
+
+/* Sorting by Tap (Level 3) */
+.sort-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.sort-slot {
+  background: var(--surface-container-low);
+  border: 2px dashed var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-micro);
+}
+.sort-slot.filled {
+  border-style: solid;
+  border-color: var(--secondary);
+  background: var(--secondary-container);
+}
+.slot-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--rounded-full);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+  font-size: var(--label-size);
+}
+.sort-pool {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.sort-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 54px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded);
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: var(--body-size);
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short);
+}
+.sort-choice:hover:not(:disabled) { transform: var(--pop-scale); box-shadow: var(--shadow-grape); }
+.sort-choice:disabled { opacity: 0.4; cursor: default; }
+
+/* Level 4 Riddle & Mystery */
+.riddle-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+.svg-frame {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 210px;
+}
+
+/* Level 5 Workshop */
+.workshop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+.control-label {
+  font-weight: 700;
+  color: var(--on-surface);
+  font-size: var(--body-size);
+}
+.pill-input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  font-weight: 700;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.chip-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: transform var(--dur-short) var(--ease-bounce);
+}
+.chip-btn:hover { transform: var(--pop-scale); }
+.chip-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--rounded-full);
+  display: inline-block;
+  border: 2px solid var(--on-surface);
+}
+.preview-shelf {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 320px;
+}
+
+/* Certificate & Offline Missions */
+.cert-panel {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink-deep);
+  padding: var(--space-xl);
+  border: 4px solid var(--primary-container);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.cert-preview {
+  background: var(--background);
+  border: 3px dashed var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-md);
+}
+.cert-name-line {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem);
+  font-weight: 900;
+  color: var(--primary);
+  padding: var(--space-xs) var(--space-xl);
+  border-bottom: 3px solid var(--secondary);
+}
+.mission-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  cursor: pointer;
+  min-height: 56px;
+}
+.mission-item input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--primary);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.sources-footer {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+@media (max-width: 640px) {
+  .hero-panel, .riddle-stage, .workshop-grid {
+    grid-template-columns: 1fr;
+  }
+  .stage-card, .hero-panel, .cert-panel {
+    padding: var(--space-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+
+  <!-- HERO -->
+  <header class="hero-panel">
+    <div>
+      <div class="kicker-row">
+        <span class="badge" data-zy="圖(ㄊㄨˊ)1-1-1 認(ㄖㄣˋ)識(ㄕˋ)圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)">圖1-1-1 認識圖書館</span>
+        <span class="tag" data-zy="國(ㄍㄨㄛˊ)小(ㄒㄧㄠˇ)一(ㄧ)年(ㄋㄧㄢˊ)級(ㄐㄧˊ)｜約(ㄩㄝ)10分(ㄈㄣ)鐘(ㄓㄨㄥ)">國小一年級｜約10分鐘</span>
+      </div>
+      <h1 class="display" data-zy="圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)小(ㄒㄧㄠˇ)當(ㄉㄤ)家(ㄐㄧㄚ)：<em>書(ㄕㄨ)插(ㄔㄚ)小(ㄒㄧㄠˇ)精(ㄐㄧㄥ)靈(ㄌㄧㄥˊ)</em>大(ㄉㄚˋ)冒(ㄇㄠˋ)險(ㄒㄧㄢˇ)">圖書館小當家：書插小精靈大冒險</h1>
+      <p class="lede" data-zy="歡(ㄏㄨㄢ)迎(ㄧㄥˊ)來(ㄌㄞˊ)到(ㄉㄠˋ)神(ㄕㄣˊ)奇(ㄑㄧˊ)的(˙ㄉㄜ)圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)！一(ㄧ)起(ㄑㄧˇ)完(ㄨㄢˊ)成(ㄔㄥˊ)五(ㄨˇ)個(˙ㄍㄜ)挑(ㄊㄧㄠ)戰(ㄓㄢˋ)，學(ㄒㄩㄝˊ)會(ㄏㄨㄟˋ)借(ㄐㄧㄝˋ)還(ㄏㄨㄢˊ)書(ㄕㄨ)與(ㄩˇ)使(ㄕˇ)用(ㄩㄥˋ)書(ㄕㄨ)插(ㄔㄚ)，收(ㄕㄡ)集(ㄐㄧˊ)五(ㄨˇ)顆(ㄎㄜ)星(ㄒㄧㄥ)星(ㄒㄧㄥ)領(ㄌㄧㄥˇ)取(ㄑㄩˇ)證(ㄓㄥˋ)書(ㄕㄨ)吧(˙ㄅㄚ)！">歡迎來到神奇的圖書館！一起完成五個挑戰，學會借還書與使用書插，收集五顆星星領取證書吧！</p>
+      <div class="hero-actions">
+        <a href="#stage-1" class="btn btn-primary" data-zy="開(ㄎㄞ)始(ㄕˇ)闖(ㄔㄨㄤˇ)關(ㄍㄨㄢ)">開始闖關</a>
+        <button type="button" class="btn btn-speak" onclick="speakHero(this)" data-zy="朗(ㄌㄤˇ)讀(ㄉㄨˊ)歡(ㄏㄨㄢ)迎(ㄧㄥˊ)詞(ㄘˊ)">朗讀歡迎詞</button>
+      </div>
+    </div>
+    <div class="svg-frame" aria-hidden="true">
+      <svg viewBox="0 0 240 190" width="220" height="175">
+        <rect x="20" y="135" width="200" height="16" rx="8" fill="var(--secondary)"/>
+        <rect x="35" y="45" width="32" height="90" rx="6" fill="var(--primary)"/>
+        <rect x="72" y="55" width="28" height="80" rx="6" fill="var(--tertiary)"/>
+        <rect x="106" y="30" width="22" height="105" rx="11" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3"/>
+        <circle cx="117" cy="24" r="14" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="3"/>
+        <circle cx="113" cy="22" r="2.2" fill="var(--on-surface)"/>
+        <circle cx="121" cy="22" r="2.2" fill="var(--on-surface)"/>
+        <path d="M113 28 Q117 32 121 28" stroke="var(--on-surface)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <rect x="134" y="48" width="34" height="87" rx="6" fill="var(--positive)"/>
+        <rect x="173" y="60" width="30" height="75" rx="6" fill="var(--secondary)"/>
+        <circle cx="48" cy="25" r="5" fill="var(--data-4)"/>
+        <circle cx="195" cy="30" r="6" fill="var(--primary)"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- STAR TRACKER -->
+  <nav class="adventure-bar" aria-label="闖關進度">
+    <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+      <strong id="star-count-label" data-zy="已(ㄧˇ)收(ㄕㄡ)集(ㄐㄧˊ) 0 / 5 顆(ㄎㄜ)星(ㄒㄧㄥ)星(ㄒㄧㄥ)">已收集 0 / 5 顆星星</strong>
+      <div class="star-pills" id="star-pills"></div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </nav>
+
+  <!-- STAGE 1 -->
+  <section class="stage-card" id="stage-1">
+    <div class="stage-head">
+      <div>
+        <span class="badge" data-zy="第(ㄉㄧˋ)1關(ㄍㄨㄢ)">第1關</span>
+        <h2 class="stage-title" data-zy="圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)的(˙ㄉㄜ)<em>聲(ㄕㄥ)音(ㄧㄣ)與(ㄩˇ)禮(ㄌㄧˇ)儀(ㄧˊ)</em>">圖書館的聲音與禮儀</h2>
+      </div>
+      <button type="button" class="btn btn-speak" onclick="speakStage(1, this)" data-zy="朗(ㄌㄤˇ)讀(ㄉㄨˊ)第(ㄉㄧˋ)1關(ㄍㄨㄢ)">朗讀第1關</button>
+    </div>
+
+    <div class="card-grid">
+      <article class="info-tile highlight-sky">
+        <h3 data-zy="優(ㄧㄡ)雅(ㄧㄚˇ)的(˙ㄉㄜ)愛(ㄞˋ)閱(ㄩㄝˋ)者(ㄓㄜˇ)">優雅的愛閱者</h3>
+        <ul class="clean-list">
+          <li data-zy="輕(ㄑㄧㄥ)聲(ㄕㄥ)細(ㄒㄧˋ)語(ㄩˇ)，放(ㄈㄤˋ)低(ㄉㄧ)音(ㄧㄣ)量(ㄌㄧㄤˋ)。">輕聲細語，放低音量。</li>
+          <li data-zy="腳(ㄐㄧㄠˇ)步(ㄅㄨˋ)輕(ㄑㄧㄥ)輕(ㄑㄧㄥ)走(ㄗㄡˇ)，不(ㄅㄨˋ)奔(ㄅㄣ)跑(ㄆㄠˇ)追(ㄓㄨㄟ)逐(ㄓㄨˊ)。">腳步輕輕走，不奔跑追逐。</li>
+          <li data-zy="安(ㄢ)靜(ㄐㄧㄥˋ)專(ㄓㄨㄢ)心(ㄒㄧㄣ)看(ㄎㄢˋ)書(ㄕㄨ)。">安靜專心看書。</li>
+        </ul>
+      </article>
+      <article class="info-tile highlight-grape">
+        <h3 data-zy="圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)禮(ㄌㄧˇ)儀(ㄧˊ)與(ㄩˇ)原(ㄩㄢˊ)因(ㄧㄣ)">圖書館禮儀與原因</h3>
+        <ul class="clean-list">
+          <li data-zy="不(ㄅㄨˋ)帶(ㄉㄞˋ)食(ㄕˊ)物(ㄨˋ)和(ㄏㄢˋ)飲(ㄧㄣˇ)料(ㄌㄧㄠˋ)進(ㄐㄧㄣˋ)館(ㄍㄨㄢˇ)，避(ㄅㄧˋ)免(ㄇㄧㄢˇ)弄(ㄋㄨㄥˋ)髒(ㄗㄤ)書(ㄕㄨ)本(ㄅㄣˇ)。">不帶食物和飲料進館，避免弄髒書本。</li>
+          <li data-zy="椅(ㄧˇ)子(˙ㄗ)輕(ㄑㄧㄥ)拉(ㄌㄚ)輕(ㄑㄧㄥ)放(ㄈㄤˋ)，保(ㄅㄠˇ)持(ㄔˊ)環(ㄏㄨㄢˊ)境(ㄐㄧㄥˋ)舒(ㄕㄨ)服(ㄈㄨˊ)。">椅子輕拉輕放，保持環境舒服。</li>
+          <li data-zy="有(ㄧㄡˇ)禮(ㄌㄧˇ)貌(ㄇㄠˋ)的(˙ㄉㄜ)禮(ㄌㄧˇ)儀(ㄧˊ)，讓(ㄖㄤˋ)每(ㄇㄟˇ)個(˙ㄍㄜ)人(ㄖㄣˊ)都(ㄉㄡ)能(ㄋㄥˊ)快(ㄎㄨㄞˋ)樂(ㄌㄜˋ)閱(ㄩㄝˋ)讀(ㄉㄨˊ)！">有禮貌的禮儀，讓每個人都能快樂閱讀！</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="quiz-box" id="quiz-1"></div>
+  </section>
+
+  <!-- STAGE 2 -->
+  <section class="stage-card" id="stage-2">
+    <div class="stage-head">
+      <div>
+        <span class="badge" data-zy="第(ㄉㄧˋ)2關(ㄍㄨㄢ)">第2關</span>
+        <h2 class="stage-title" data-zy="<em>愛(ㄞˋ)書(ㄕㄨ)</em>小(ㄒㄧㄠˇ)超(ㄔㄠ)人(ㄖㄣˊ)">愛書小超人</h2>
+      </div>
+      <button type="button" class="btn btn-speak" onclick="speakStage(2, this)" data-zy="朗(ㄌㄤˇ)讀(ㄉㄨˊ)第(ㄉㄧˋ)2關(ㄍㄨㄢ)">朗讀第2關</button>
+    </div>
+
+    <div class="card-grid">
+      <article class="info-tile">
+        <h3 data-zy="為(ㄨㄟˋ)什(ㄕㄣˊ)麼(˙ㄇㄜ)要(ㄧㄠˋ)愛(ㄞˋ)書(ㄕㄨ)？">為什麼要愛書？</h3>
+        <p data-zy="圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)的(˙ㄉㄜ)書(ㄕㄨ)是(ㄕˋ)大(ㄉㄚˋ)家(ㄐㄧㄚ)共(ㄍㄨㄥˋ)享(ㄒㄧㄤˇ)的(˙ㄉㄜ)寶(ㄅㄠˇ)貝(ㄅㄟˋ)，愛(ㄞˋ)護(ㄏㄨˋ)書(ㄕㄨ)本(ㄅㄣˇ)，下(ㄒㄧㄚˋ)一(ㄧ)位(ㄨㄟˋ)同(ㄊㄨㄥˊ)學(ㄒㄩㄝˊ)才(ㄘㄞˊ)能(ㄋㄥˊ)看(ㄎㄢˋ)到(ㄉㄠˋ)漂(ㄆㄧㄠˋ)亮(ㄌㄧㄤˋ)完(ㄨㄢˊ)整(ㄓㄥˇ)的(˙ㄉㄜ)故(ㄍㄨˋ)事(ㄕˋ)。">圖書館的書是大家共享的寶貝，愛護書本，下一位同學才能看到漂亮完整的故事。</p>
+      </article>
+      <article class="info-tile highlight-sky">
+        <h3 data-zy="愛(ㄞˋ)書(ㄕㄨ)守(ㄕㄡˇ)則(ㄗㄜˊ)這(ㄓㄜˋ)樣(ㄧㄤˋ)做(ㄗㄨㄛˋ)">愛書守則這樣做</h3>
+        <ul class="clean-list">
+          <li data-zy="手(ㄕㄡˇ)洗(ㄒㄧˇ)乾(ㄍㄢ)淨(ㄐㄧㄥˋ)再(ㄗㄞˋ)摸(ㄇㄛ)書(ㄕㄨ)，輕(ㄑㄧㄥ)輕(ㄑㄧㄥ)翻(ㄈㄢ)頁(ㄧㄝˋ)不(ㄅㄨˋ)折(ㄓㄜˊ)角(ㄐㄧㄠˇ)。">手洗乾淨再摸書，輕輕翻頁不折角。</li>
+          <li data-zy="不(ㄅㄨˋ)在(ㄗㄞˋ)書(ㄕㄨ)上(ㄕㄤˋ)塗(ㄊㄨˊ)鴉(ㄧㄚ)、畫(ㄏㄨㄚˋ)線(ㄒㄧㄢˋ)或(ㄏㄨㄛˋ)撕(ㄙ)破(ㄆㄛˋ)書(ㄕㄨ)頁(ㄧㄝˋ)。">不在書上塗鴉、畫線或撕破書頁。</li>
+          <li data-zy="發(ㄈㄚ)現(ㄒㄧㄢˋ)書(ㄕㄨ)本(ㄅㄣˇ)破(ㄆㄛˋ)掉(ㄉㄧㄠˋ)，請(ㄑㄧㄥˇ)告(ㄍㄠˋ)訴(ㄙㄨˋ)圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)老(ㄌㄠˇ)師(ㄕ)修(ㄒㄧㄡ)補(ㄅㄨˇ)。">發現書本破掉，請告訴圖書館老師修補。</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="quiz-box" id="quiz-2"></div>
+  </section>
+
+  <!-- STAGE 3 -->
+  <section class="stage-card" id="stage-3">
+    <div class="stage-head">
+      <div>
+        <span class="badge" data-zy="第(ㄉㄧˋ)3關(ㄍㄨㄢ)">第3關</span>
+        <h2 class="stage-title" data-zy="<em>借(ㄐㄧㄝˋ)書(ㄕㄨ)還(ㄏㄨㄢˊ)書(ㄕㄨ)</em>大(ㄉㄚˋ)作(ㄗㄨㄛˋ)戰(ㄓㄢˋ)">借書還書大作戰</h2>
+      </div>
+      <button type="button" class="btn btn-speak" onclick="speakStage(3, this)" data-zy="朗(ㄌㄤˇ)讀(ㄉㄨˊ)第(ㄉㄧˋ)3關(ㄍㄨㄢ)">朗讀第3關</button>
+    </div>
+
+    <div class="card-grid">
+      <article class="info-tile highlight-grape">
+        <h3 data-zy="借(ㄐㄧㄝˋ)閱(ㄩㄝˋ)規(ㄍㄨㄟ)則(ㄗㄜˊ)小(ㄒㄧㄠˇ)秘(ㄇㄧˋ)訣(ㄐㄩㄝˊ)">借閱規則小秘訣</h3>
+        <ul class="clean-list">
+          <li data-zy="下(ㄒㄧㄚˋ)課(ㄎㄜˋ)借(ㄐㄧㄝˋ)書(ㄕㄨ)時(ㄕˊ)間(ㄐㄧㄢ)：每(ㄇㄟˇ)天(ㄊㄧㄢ)下(ㄒㄧㄚˋ)課(ㄎㄜˋ)都(ㄉㄡ)可(ㄎㄜˇ)以(ㄧˇ)借(ㄐㄧㄝˋ)。">下課借書時間：每天下課都可以借。</li>
+          <li data-zy="數(ㄕㄨˋ)量(ㄌㄧㄤˋ)與(ㄩˇ)天(ㄊㄧㄢ)數(ㄕㄨˋ)：每(ㄇㄟˇ)人(ㄖㄣˊ)可(ㄎㄜˇ)以(ㄧˇ)借(ㄐㄧㄝˋ)3本(ㄅㄣˇ)書(ㄕㄨ)，借(ㄐㄧㄝˋ)期(ㄑㄧˊ)是(ㄕˋ)2個(˙ㄍㄜ)星(ㄒㄧㄥ)期(ㄑㄧˊ)。">數量與天數：每人可以借3本書，借期是2個星期。</li>
+          <li data-zy="沒(ㄇㄟˊ)有(ㄧㄡˇ)辦(ㄅㄢˋ)電(ㄉㄧㄢˋ)腦(ㄋㄠˇ)登(ㄉㄥ)錄(ㄌㄨˋ)借(ㄐㄧㄝˋ)書(ㄕㄨ)，不(ㄅㄨˋ)能(ㄋㄥˊ)把(ㄅㄚˇ)書(ㄕㄨ)帶(ㄉㄞˋ)走(ㄗㄡˇ)喔(˙ㄛ)！">沒有辦電腦登錄借書，不能把書帶走喔！</li>
+        </ul>
+      </article>
+      <article class="info-tile highlight-sky">
+        <h3 data-zy="還(ㄏㄨㄢˊ)書(ㄕㄨ)重(ㄓㄨㄥˋ)點(ㄉㄧㄢˇ)提(ㄊㄧˊ)醒(ㄒㄧㄥˇ)">還書重點提醒</h3>
+        <ul class="clean-list">
+          <li data-zy="書(ㄕㄨ)看(ㄎㄢˋ)完(ㄨㄢˊ)了(˙ㄌㄜ)，任(ㄖㄣˋ)何(ㄏㄜˊ)時(ㄕˊ)間(ㄐㄧㄢ)都(ㄉㄡ)可(ㄎㄜˇ)以(ㄧˇ)還(ㄏㄨㄢˊ)書(ㄕㄨ)。">書看完了，任何時間都可以還書。</li>
+          <li data-zy="有(ㄧㄡˇ)服(ㄈㄨˊ)務(ㄨˋ)人(ㄖㄣˊ)員(ㄩㄢˊ)放(ㄈㄤˋ)服(ㄈㄨˊ)務(ㄨˋ)台(ㄊㄞˊ)還(ㄏㄨㄢˊ)書(ㄕㄨ)區(ㄑㄩ)；沒(ㄇㄟˊ)有(ㄧㄡˇ)人(ㄖㄣˊ)時(ㄕˊ)投(ㄊㄡˊ)入(ㄖㄨˋ)還(ㄏㄨㄢˊ)書(ㄕㄨ)口(ㄎㄡˇ)（勿(ㄨˋ)放(ㄈㄤˋ)回(ㄏㄨㄟˊ)書(ㄕㄨ)櫃(ㄍㄨㄟˋ)）。">有服務人員放服務台還書區；沒有人時投入還書口（勿放回書櫃）。</li>
+          <li data-zy="沒(ㄇㄟˊ)有(ㄧㄡˇ)還(ㄏㄨㄢˊ)書(ㄕㄨ)不(ㄅㄨˋ)能(ㄋㄥˊ)再(ㄗㄞˋ)借(ㄐㄧㄝˋ)書(ㄕㄨ)，要(ㄧㄠˋ)記(ㄐㄧˋ)得(˙ㄉㄜ)準(ㄓㄨㄣˇ)時(ㄕˊ)還(ㄏㄨㄢˊ)書(ㄕㄨ)！">沒有還書不能再借書，要記得準時還書！</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Click-to-sort 4 borrowing steps -->
+    <div class="quiz-box">
+      <div class="quiz-header">
+        <h3 style="margin:0;" data-zy="互(ㄏㄨˋ)動(ㄉㄨㄥˋ)挑(ㄊㄧㄠ)戰(ㄓㄢˋ)：點(ㄉㄧㄢˇ)擊(ㄐㄧˊ)排(ㄆㄞˊ)出(ㄔㄨ)借(ㄐㄧㄝˋ)書(ㄕㄨ)4步(ㄅㄨˋ)驟(ㄗㄡˋ)">互動挑戰：點擊排出借書4步驟</h3>
+        <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;">
+          <button type="button" class="btn btn-speak" onclick="speakText('請依序點擊下面的四張卡片，把借書四步驟排進一到四號格子裡！如果點錯了，點擊上面的格子就能放回去重選喔。', this)" data-zy="朗(ㄌㄤˇ)讀(ㄉㄨˊ)玩(ㄨㄢˊ)法(ㄈㄚˇ)">朗讀玩法</button>
+          <button type="button" class="btn btn-quiet" onclick="resetSort3()" data-zy="重(ㄔㄨㄥˊ)新(ㄒㄧㄣ)排(ㄆㄞˊ)列(ㄌㄧㄝˋ)">重新排列</button>
+        </div>
+      </div>
+      <div class="sort-slots" id="sort3-slots"></div>
+      <div class="sort-pool" id="sort3-pool"></div>
+      <div class="feedback-banner" id="sort3-feedback"></div>
+    </div>
+
+    <div class="quiz-box" id="quiz-3"></div>
+  </section>
+
+  <!-- STAGE 4 -->
+  <section class="stage-card" id="stage-4">
+    <div class="stage-head">
+      <div>
+        <span class="badge" data-zy="第(ㄉㄧˋ)4關(ㄍㄨㄢ)">第4關</span>
+        <h2 class="stage-title" data-zy="猜(ㄘㄞ)一(ㄧ)猜(ㄘㄞ)！<em>書(ㄕㄨ)插(ㄔㄚ)小(ㄒㄧㄠˇ)精(ㄐㄧㄥ)靈(ㄌㄧㄥˊ)</em>">猜一猜！書插小精靈</h2>
+      </div>
+      <button type="button" class="btn btn-speak" onclick="speakStage(4, this)" data-zy="朗(ㄌㄤˇ)讀(ㄉㄨˊ)第(ㄉㄧˋ)4關(ㄍㄨㄢ)">朗讀第4關</button>
+    </div>
+
+    <div class="riddle-stage">
+      <div class="svg-frame">
+        <svg viewBox="0 0 180 200" width="160" height="180" aria-hidden="true">
+          <rect x="20" y="155" width="140" height="14" rx="7" fill="var(--secondary)"/>
+          <rect x="30" y="55" width="28" height="100" rx="5" fill="var(--tertiary)"/>
+          <rect x="64" y="65" width="28" height="90" rx="5" fill="var(--data-4)"/>
+          <rect x="98" y="34" width="20" height="121" rx="10" fill="var(--primary)"/>
+          <circle cx="108" cy="28" r="14" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="3"/>
+          <text x="108" y="33" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">5</text>
+          <rect x="124" y="58" width="28" height="97" rx="5" fill="var(--positive)"/>
+        </svg>
+      </div>
+      <div class="info-tile highlight-sky">
+        <h3 data-zy="猜(ㄘㄞ)謎(ㄇㄧˊ)時(ㄕˊ)間(ㄐㄧㄢ)：這(ㄓㄜˋ)根(ㄍㄣ)小(ㄒㄧㄠˇ)棒(ㄅㄤˋ)子(˙ㄗ)是(ㄕˋ)做(ㄗㄨㄛˋ)什(ㄕㄣˊ)麼(˙ㄇㄜ)的(˙ㄉㄜ)？">猜謎時間：這根小棒子是做什麼的？</h3>
+        <p data-zy="當(ㄉㄤ)我(ㄨㄛˇ)們(˙ㄇㄣ)想(ㄒㄧㄤˇ)把(ㄅㄚˇ)書(ㄕㄨ)抽(ㄔㄡ)出(ㄔㄨ)來(ㄌㄞˊ)看(ㄎㄢˋ)時(ㄕˊ)，它(ㄊㄚ)會(ㄏㄨㄟˋ)替(ㄊㄧˋ)書(ㄕㄨ)本(ㄅㄣˇ)占(ㄓㄢˋ)住(ㄓㄨˋ)位(ㄨㄟˋ)置(ㄓˋ)喔(˙ㄛ)！">當我們想把書抽出來看時，它會替書本占住位置喔！</p>
+        <div>
+          <button type="button" class="btn btn-primary" onclick="revealRiddle()" id="riddle-btn" data-zy="點(ㄉㄧㄢˇ)我(ㄨㄛˇ)揭(ㄐㄧㄝ)曉(ㄒㄧㄠˇ)答(ㄉㄚˊ)案(ㄢˋ)">點我揭曉答案</button>
+        </div>
+        <div class="feedback-banner ok" id="riddle-answer" data-zy="答(ㄉㄚˊ)案(ㄢˋ)揭(ㄐㄧㄝ)曉(ㄒㄧㄠˇ)：它(ㄊㄚ)叫(ㄐㄧㄠˋ)「書(ㄕㄨ)插(ㄔㄚ)」！看(ㄎㄢˋ)完(ㄨㄢˊ)書(ㄕㄨ)時(ㄕˊ)，看(ㄎㄢˋ)到(ㄉㄠˋ)書(ㄕㄨ)插(ㄔㄚ)就(ㄐㄧㄡˋ)能(ㄋㄥˊ)幫(ㄅㄤ)書(ㄕㄨ)本(ㄅㄣˇ)找(ㄓㄠˇ)回(ㄏㄨㄟˊ)原(ㄩㄢˊ)來(ㄌㄞˊ)的(˙ㄉㄜ)家(ㄐㄧㄚ)！">答案揭曉：它叫「書插」！看完書時，看到書插就能幫書本找回原來的家！</div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <article class="info-tile">
+        <h3 data-zy="步(ㄅㄨˋ)驟(ㄗㄡˋ) 1：拿(ㄋㄚˊ)書(ㄕㄨ)插(ㄔㄚ)">步驟 1：拿書插</h3>
+        <p data-zy="按(ㄢˋ)照(ㄓㄠˋ)自(ㄗˋ)己(ㄐㄧˇ)的(˙ㄉㄜ)座(ㄗㄨㄛˋ)號(ㄏㄠˋ)，拿(ㄋㄚˊ)同(ㄊㄨㄥˊ)一(ㄧ)個(˙ㄍㄜ)顏(ㄧㄢˊ)色(ㄙㄜˋ)的(˙ㄉㄜ)書(ㄕㄨ)插(ㄔㄚ)。">按照自己的座號，拿同一個顏色的書插。</p>
+      </article>
+      <article class="info-tile">
+        <h3 data-zy="步(ㄅㄨˋ)驟(ㄗㄡˋ) 2：插(ㄔㄚ)入(ㄖㄨˋ)抽(ㄔㄡ)書(ㄕㄨ)">步驟 2：插入抽書</h3>
+        <p data-zy="把(ㄅㄚˇ)書(ㄕㄨ)插(ㄔㄚ)放(ㄈㄤˋ)進(ㄐㄧㄣˋ)書(ㄕㄨ)旁(ㄆㄤˊ)，再(ㄗㄞˋ)抽(ㄔㄡ)出(ㄔㄨ)書(ㄕㄨ)本(ㄅㄣˇ)到(ㄉㄠˋ)閱(ㄩㄝˋ)讀(ㄉㄨˊ)區(ㄑㄩ)看(ㄎㄢˋ)。">把書插放進書旁，再抽出書本到閱讀區看。</p>
+      </article>
+      <article class="info-tile">
+        <h3 data-zy="步(ㄅㄨˋ)驟(ㄗㄡˋ) 3：書(ㄕㄨ)歸(ㄍㄨㄟ)原(ㄩㄢˊ)位(ㄨㄟˋ)">步驟 3：書歸原位</h3>
+        <p data-zy="看(ㄎㄢˋ)完(ㄨㄢˊ)書(ㄕㄨ)後(ㄏㄡˋ)，找(ㄓㄠˇ)到(ㄉㄠˋ)書(ㄕㄨ)插(ㄔㄚ)，把(ㄅㄚˇ)書(ㄕㄨ)放(ㄈㄤˋ)回(ㄏㄨㄟˊ)原(ㄩㄢˊ)來(ㄌㄞˊ)的(˙ㄉㄜ)位(ㄨㄟˋ)置(ㄓˋ)。">看完書後，找到書插，把書放回原來的位置。</p>
+      </article>
+      <article class="info-tile">
+        <h3 data-zy="步(ㄅㄨˋ)驟(ㄗㄡˋ) 4：收(ㄕㄡ)回(ㄏㄨㄟˊ)書(ㄕㄨ)插(ㄔㄚ)">步驟 4：收回書插</h3>
+        <p data-zy="將(ㄐㄧㄤ)書(ㄕㄨ)插(ㄔㄚ)抽(ㄔㄡ)出(ㄔㄨ)來(ㄌㄞˊ)，記(ㄐㄧˋ)得(˙ㄉㄜ)放(ㄈㄤˋ)回(ㄏㄨㄟˊ)書(ㄕㄨ)插(ㄔㄚ)架(ㄐㄧㄚˋ)（書(ㄕㄨ)插(ㄔㄚ)櫃(ㄍㄨㄟˋ)）喔(˙ㄛ)！">將書插抽出來，記得放回書插架（書插櫃）喔！</p>
+      </article>
+    </div>
+
+    <div class="quiz-box" id="quiz-4"></div>
+  </section>
+
+  <!-- STAGE 5 -->
+  <section class="stage-card" id="stage-5">
+    <div class="stage-head">
+      <div>
+        <span class="badge" data-zy="第(ㄉㄧˋ)5關(ㄍㄨㄢ)">第5關</span>
+        <h2 class="stage-title" data-zy="動(ㄉㄨㄥˋ)手(ㄕㄡˇ)做(ㄗㄨㄛˋ)！我(ㄨㄛˇ)的(˙ㄉㄜ)<em>書(ㄕㄨ)插(ㄔㄚ)小(ㄒㄧㄠˇ)精(ㄐㄧㄥ)靈(ㄌㄧㄥˊ)</em>">動手做！我的書插小精靈</h2>
+      </div>
+      <button type="button" class="btn btn-speak" onclick="speakStage(5, this)" data-zy="朗(ㄌㄤˇ)讀(ㄉㄨˊ)第(ㄉㄧˋ)5關(ㄍㄨㄢ)">朗讀第5關</button>
+    </div>
+
+    <div>
+      <h3 style="margin:0 0 var(--space-sm);" data-zy="千(ㄑㄧㄢ)變(ㄅㄧㄢˋ)萬(ㄨㄢˋ)化(ㄏㄨㄚˋ)的(˙ㄉㄜ)學(ㄒㄩㄝˊ)校(ㄒㄧㄠˋ)書(ㄕㄨ)插(ㄔㄚ)範(ㄈㄢˋ)例(ㄌㄧˋ)">千變萬化的學校書插範例</h3>
+      <div class="card-grid">
+        <article class="info-tile">
+          <svg viewBox="0 0 120 72" width="110" height="66" aria-hidden="true">
+            <rect x="12" y="26" width="96" height="22" rx="11" fill="var(--primary)"/>
+            <circle cx="96" cy="37" r="18" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <text x="96" y="42" text-anchor="middle" font-size="14" font-weight="900" fill="var(--on-surface)">12</text>
+          </svg>
+          <h3 data-zy="九(ㄐㄧㄡˇ)德(ㄉㄜˊ)國(ㄍㄨㄛˊ)小(ㄒㄧㄠˇ)風(ㄈㄥ)格(ㄍㄜˊ)">九德國小風格</h3>
+          <p data-zy="依(ㄧ)座(ㄗㄨㄛˋ)號(ㄏㄠˋ)分(ㄈㄣ)色(ㄙㄜˋ)編(ㄅㄧㄢ)號(ㄏㄠˋ)，造(ㄗㄠˋ)型(ㄒㄧㄥˊ)可(ㄎㄜˇ)愛(ㄞˋ)又(ㄧㄡˋ)好(ㄏㄠˇ)找(ㄓㄠˇ)。">依座號分色編號，造型可愛又好找。</p>
+        </article>
+        <article class="info-tile">
+          <svg viewBox="0 0 120 72" width="110" height="66" aria-hidden="true">
+            <rect x="12" y="26" width="96" height="22" rx="11" fill="var(--tertiary)"/>
+            <polygon points="95,12 102,26 116,28 106,38 108,52 95,45 82,52 84,38 74,28 88,26" fill="var(--warning-bg)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <text x="95" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="var(--on-surface)">08</text>
+          </svg>
+          <h3 data-zy="仁(ㄖㄣˊ)美(ㄇㄟˇ)國(ㄍㄨㄛˊ)小(ㄒㄧㄠˇ)風(ㄈㄥ)格(ㄍㄜˊ)">仁美國小風格</h3>
+          <p data-zy="星(ㄒㄧㄥ)星(ㄒㄧㄥ)圖(ㄊㄨˊ)案(ㄢˋ)搭(ㄉㄚ)配(ㄆㄟˋ)清(ㄑㄧㄥ)楚(ㄔㄨˇ)號(ㄏㄠˋ)碼(ㄇㄚˇ)，用(ㄩㄥˋ)完(ㄨㄢˊ)放(ㄈㄤˋ)回(ㄏㄨㄟˊ)書(ㄕㄨ)插(ㄔㄚ)櫃(ㄍㄨㄟˋ)。">星星圖案搭配清楚號碼，用完放回書插櫃。</p>
+        </article>
+        <article class="info-tile">
+          <svg viewBox="0 0 120 72" width="110" height="66" aria-hidden="true">
+            <rect x="12" y="26" width="96" height="22" rx="11" fill="var(--secondary)"/>
+            <circle cx="88" cy="22" r="7" fill="var(--secondary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="106" cy="22" r="7" fill="var(--secondary-container)" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="97" cy="36" r="15" fill="var(--secondary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <text x="97" y="41" text-anchor="middle" font-size="13" font-weight="900" fill="var(--on-surface)">21</text>
+          </svg>
+          <h3 data-zy="土(ㄊㄨˇ)城(ㄔㄥˊ)國(ㄍㄨㄛˊ)小(ㄒㄧㄠˇ)風(ㄈㄥ)格(ㄍㄜˊ)">土城國小風格</h3>
+          <p data-zy="創(ㄔㄨㄤˋ)意(ㄧˋ)小(ㄒㄧㄠˇ)動(ㄉㄨㄥˋ)物(ㄨˋ)頭(ㄊㄡˊ)像(ㄒㄧㄤˋ)，專(ㄓㄨㄢ)屬(ㄕㄨˇ)自(ㄗˋ)己(ㄐㄧˇ)的(˙ㄉㄜ)小(ㄒㄧㄠˇ)精(ㄐㄧㄥ)靈(ㄌㄧㄥˊ)。">創意小動物頭像，專屬自己的小精靈。</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="workshop-grid">
+      <div class="quiz-box">
+        <h3 style="margin:0;" data-zy="線(ㄒㄧㄢˋ)上(ㄕㄤˋ)設(ㄕㄜˋ)計(ㄐㄧˋ)我(ㄨㄛˇ)的(˙ㄉㄜ)書(ㄕㄨ)插(ㄔㄚ)">線上設計我的書插</h3>
+        <div class="control-group">
+          <label for="seat-input" class="control-label" data-zy="1. 輸(ㄕㄨ)入(ㄖㄨˋ)我(ㄨㄛˇ)的(˙ㄉㄜ)座(ㄗㄨㄛˋ)號(ㄏㄠˋ)（1～35號(ㄏㄠˋ)）">1. 輸入我的座號（1～35號）</label>
+          <input id="seat-input" class="pill-input" type="number" min="1" max="35" value="1" oninput="updateBookmarkDesign()">
+        </div>
+        <div class="control-group">
+          <span class="control-label" data-zy="2. 選(ㄒㄩㄢˇ)擇(ㄗㄜˊ)書(ㄕㄨ)插(ㄔㄚ)顏(ㄧㄢˊ)色(ㄙㄜˋ)">2. 選擇書插顏色</span>
+          <div class="chip-row" id="color-chips"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label" data-zy="3. 選(ㄒㄩㄢˇ)擇(ㄗㄜˊ)小(ㄒㄧㄠˇ)精(ㄐㄧㄥ)靈(ㄌㄧㄥˊ)圖(ㄊㄨˊ)案(ㄢˋ)">3. 選擇小精靈圖案</span>
+          <div class="chip-row" id="icon-chips"></div>
+        </div>
+        <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="completeStage5()" data-zy="完(ㄨㄢˊ)成(ㄔㄥˊ)設(ㄕㄜˋ)計(ㄐㄧˋ)，領(ㄌㄧㄥˇ)取(ㄑㄩˇ)第(ㄉㄧˋ)5顆(ㄎㄜ)星(ㄒㄧㄥ)星(ㄒㄧㄥ)">完成設計，領取第5顆星星</button>
+          <button type="button" class="btn btn-speak" onclick="speakBookmarkDesign(this)" data-zy="朗(ㄌㄤˇ)讀(ㄉㄨˊ)我(ㄨㄛˇ)的(˙ㄉㄜ)設(ㄕㄜˋ)計(ㄐㄧˋ)">朗讀我的設計</button>
+        </div>
+        <div class="feedback-banner" id="stage5-feedback"></div>
+      </div>
+
+      <div class="preview-shelf">
+        <strong data-zy="我(ㄨㄛˇ)的(˙ㄉㄜ)書(ㄕㄨ)插(ㄔㄚ)預(ㄩˋ)覽(ㄌㄢˇ)">我的書插預覽</strong>
+        <svg id="bookmark-svg" viewBox="0 0 180 260" width="170" height="245" aria-label="個人化書插預覽"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATE & OFFLINE MISSIONS -->
+  <section class="cert-panel" id="certificate-section">
+    <div class="stage-head">
+      <div>
+        <span class="badge" data-zy="闖(ㄔㄨㄤˇ)關(ㄍㄨㄢ)成(ㄔㄥˊ)就(ㄐㄧㄡˋ)">闖關成就</span>
+        <h2 class="stage-title" data-zy="專(ㄓㄨㄢ)屬(ㄕㄨˇ)<em>圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)小(ㄒㄧㄠˇ)當(ㄉㄤ)家(ㄐㄧㄚ)</em>完(ㄨㄢˊ)成(ㄔㄥˊ)證(ㄓㄥˋ)書(ㄕㄨ)">專屬圖書館小當家完成證書</h2>
+      </div>
+      <button type="button" class="btn btn-speak" onclick="speakCertificate(this)" data-zy="朗(ㄌㄤˇ)讀(ㄉㄨˊ)證(ㄓㄥˋ)書(ㄕㄨ)與(ㄩˇ)任(ㄖㄣˋ)務(ㄨˋ)">朗讀證書與任務</button>
+    </div>
+
+    <div class="control-group" style="max-width:420px;margin-bottom:0;">
+      <label for="student-name" class="control-label" data-zy="輸(ㄕㄨ)入(ㄖㄨˋ)你(ㄋㄧˇ)的(˙ㄉㄜ)姓(ㄒㄧㄥˋ)名(ㄇㄧㄥˊ)（例(ㄌㄧˋ)如(ㄖㄨˊ)：王(ㄨㄤˊ)小(ㄒㄧㄠˇ)明(ㄇㄧㄥˊ)）">輸入你的姓名（例如：王小明）</label>
+      <input id="student-name" class="pill-input" type="text" maxlength="12" placeholder="請輸入姓名" oninput="updateStudentName(this.value)">
+    </div>
+
+    <div class="cert-preview" id="cert-preview">
+      <div class="badge" data-zy="圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)小(ㄒㄧㄠˇ)當(ㄉㄤ)家(ㄐㄧㄚ)榮(ㄖㄨㄥˊ)譽(ㄩˋ)證(ㄓㄥˋ)書(ㄕㄨ)">圖書館小當家榮譽證書</div>
+      <div class="cert-name-line" id="cert-name-display" data-zy="小(ㄒㄧㄠˇ)小(ㄒㄧㄠˇ)愛(ㄞˋ)閱(ㄩㄝˋ)者(ㄓㄜˇ)">小小愛閱者</div>
+      <p id="cert-status-text" style="margin:0;max-width:52ch;" data-zy="完(ㄨㄢˊ)成(ㄔㄥˊ)「圖(ㄊㄨˊ)1-1-1 瞭(ㄌㄧㄠˇ)解(ㄐㄧㄝˇ)圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)的(˙ㄉㄜ)閱(ㄩㄝˋ)覽(ㄌㄢˇ)方(ㄈㄤ)式(ㄕˋ)」五(ㄨˇ)關(ㄍㄨㄢ)挑(ㄊㄧㄠ)戰(ㄓㄢˋ)，特(ㄊㄜˋ)頒(ㄅㄢ)此(ㄘˇ)證(ㄓㄥˋ)以(ㄧˇ)資(ㄗ)鼓(ㄍㄨˇ)勵(ㄌㄧˋ)！">完成「圖1-1-1 瞭解圖書館的閱覽方式」五關挑戰，特頒此證以資鼓勵！</p>
+      <div id="cert-stars-row" style="display:flex;gap:var(--space-sm);justify-content:center;"></div>
+      <small id="cert-date-text" style="color:var(--on-surface-variant);"></small>
+    </div>
+
+    <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" onclick="downloadCertificatePng()" data-zy="下(ㄒㄧㄚˋ)載(ㄗㄞˋ)專(ㄓㄨㄢ)屬(ㄕㄨˇ)證(ㄓㄥˋ)書(ㄕㄨ)圖(ㄊㄨˊ)片(ㄆㄧㄢˋ)">下載專屬證書圖片</button>
+      <button type="button" class="btn btn-quiet" id="reset-all-btn" onclick="resetProgress(this)" data-zy="重(ㄔㄨㄥˊ)新(ㄒㄧㄣ)開(ㄎㄞ)始(ㄕˇ)闖(ㄔㄨㄤˇ)關(ㄍㄨㄢ)">重新開始闖關</button>
+    </div>
+    <div class="feedback-banner" id="cert-msg"></div>
+
+    <div>
+      <h3 style="margin:0 0 var(--space-sm);" data-zy="線(ㄒㄧㄢˋ)下(ㄒㄧㄚˋ)實(ㄕˊ)體(ㄊㄧˇ)小(ㄒㄧㄠˇ)任(ㄖㄣˋ)務(ㄨˋ)（課(ㄎㄜˋ)後(ㄏㄡˋ)實(ㄕˊ)踐(ㄐㄧㄢˋ)）">線下實體小任務（課後實踐）</h3>
+      <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+        <label class="mission-item">
+          <input type="checkbox" id="mission-1" onchange="toggleMission(1, this.checked)">
+          <span data-zy="任(ㄖㄣˋ)務(ㄨˋ)一(ㄧ)：拿(ㄋㄚˊ)紙(ㄓˇ)板(ㄅㄢˇ)與(ㄩˇ)彩(ㄘㄞˇ)色(ㄙㄜˋ)筆(ㄅㄧˇ)，寫(ㄒㄧㄝˇ)上(ㄕㄤˋ)座(ㄗㄨㄛˋ)號(ㄏㄠˋ)並(ㄅㄧㄥˋ)畫(ㄏㄨㄚˋ)出(ㄔㄨ)獨(ㄉㄨˊ)一(ㄧ)無(ㄨˊ)二(ㄦˋ)的(˙ㄉㄜ)實(ㄕˊ)體(ㄊㄧˇ)書(ㄕㄨ)插(ㄔㄚ)。">任務一：拿紙板與彩色筆，寫上座號並畫出獨一無二的實體書插。</span>
+        </label>
+        <label class="mission-item">
+          <input type="checkbox" id="mission-2" onchange="toggleMission(2, this.checked)">
+          <span data-zy="任(ㄖㄣˋ)務(ㄨˋ)二(ㄦˋ)：實(ㄕˊ)際(ㄐㄧˋ)走(ㄗㄡˇ)進(ㄐㄧㄣˋ)圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)繪(ㄏㄨㄟˋ)本(ㄅㄣˇ)區(ㄑㄩ)或(ㄏㄨㄛˋ)新(ㄒㄧㄣ)書(ㄕㄨ)區(ㄑㄩ)，選(ㄒㄩㄢˇ)一(ㄧ)本(ㄅㄣˇ)喜(ㄒㄧˇ)歡(ㄏㄨㄢ)的(˙ㄉㄜ)書(ㄕㄨ)到(ㄉㄠˋ)服(ㄈㄨˊ)務(ㄨˋ)台(ㄊㄞˊ)借(ㄐㄧㄝˋ)書(ㄕㄨ)！">任務二：實際走進圖書館繪本區或新書區，選一本喜歡的書到服務台借書！</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <footer class="sources-footer">
+    <strong data-zy="教(ㄐㄧㄠˋ)案(ㄢˋ)與(ㄩˇ)圖(ㄊㄨˊ)片(ㄆㄧㄢˋ)參(ㄘㄢ)考(ㄎㄠˇ)來(ㄌㄞˊ)源(ㄩㄢˊ)">教案與圖片參考來源</strong>
+    <p style="margin:0;" data-zy="依(ㄧ)據(ㄐㄩˋ)教(ㄐㄧㄠˋ)育(ㄩˋ)部(ㄅㄨˋ)增(ㄗㄥ)置(ㄓˋ)國(ㄍㄨㄛˊ)小(ㄒㄧㄠˇ)圖(ㄊㄨˊ)書(ㄕㄨ)教(ㄐㄧㄠˋ)師(ㄕ)輔(ㄈㄨˇ)導(ㄉㄠˇ)與(ㄩˇ)教(ㄐㄧㄠˋ)育(ㄩˋ)訓(ㄒㄩㄣˋ)練(ㄌㄧㄢˋ)計(ㄐㄧˋ)畫(ㄏㄨㄚˋ)《圖(ㄊㄨˊ)書(ㄕㄨ)資(ㄗ)訊(ㄒㄩㄣˋ)利(ㄌㄧˋ)用(ㄩㄥˋ)教(ㄐㄧㄠˋ)育(ㄩˋ)課(ㄎㄜˋ)程(ㄔㄥˊ)綱(ㄍㄤ)要(ㄧㄠˋ)－圖(ㄊㄨˊ)1-1-1 認(ㄖㄣˋ)識(ㄕˋ)圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)》（圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)利(ㄌㄧˋ)用(ㄩㄥˋ)小(ㄒㄧㄠˇ)組(ㄗㄨˇ)－廖(ㄌㄧㄠˋ)英(ㄧㄥ)秀(ㄒㄧㄡˋ)老(ㄌㄠˇ)師(ㄕ)設(ㄕㄜˋ)計(ㄐㄧˋ)）；書(ㄕㄨ)插(ㄔㄚ)設(ㄕㄜˋ)計(ㄐㄧˋ)範(ㄈㄢˋ)例(ㄌㄧˋ)參(ㄘㄢ)考(ㄎㄠˇ)自(ㄗˋ)臺(ㄊㄞˊ)中(ㄓㄨㄥ)市(ㄕˋ)烏(ㄨ)日(ㄖˋ)區(ㄑㄩ)九(ㄐㄧㄡˇ)德(ㄉㄜˊ)國(ㄍㄨㄛˊ)小(ㄒㄧㄠˇ)、臺(ㄊㄞˊ)中(ㄓㄨㄥ)市(ㄕˋ)北(ㄅㄟˇ)屯(ㄊㄨㄣˊ)區(ㄑㄩ)仁(ㄖㄣˊ)美(ㄇㄟˇ)國(ㄍㄨㄛˊ)小(ㄒㄧㄠˇ)、新(ㄒㄧㄣ)北(ㄅㄟˇ)市(ㄕˋ)土(ㄊㄨˇ)城(ㄔㄥˊ)區(ㄑㄩ)土(ㄊㄨˇ)城(ㄔㄥˊ)國(ㄍㄨㄛˊ)小(ㄒㄧㄠˇ)。">依據教育部增置國小圖書教師輔導與教育訓練計畫《圖書資訊利用教育課程綱要－圖1-1-1 認識圖書館》（圖書館利用小組－廖英秀老師設計）；書插設計範例參考自臺中市烏日區九德國小、臺中市北屯區仁美國小、新北市土城區土城國小。</p>
+  </footer>
+</div>
+
+<api-shim></api-shim>
+<script>
+// === ZHUYIN RENDERER (Right-side vertical) ===
+function toRubyHtml(annotated) {
+  let out = '';
+  let i = 0;
+  while (i < annotated.length) {
+    if (annotated.slice(i, i + 4) === '<em>') { out += '<em>'; i += 4; continue; }
+    if (annotated.slice(i, i + 5) === '</em>') { out += '</em>'; i += 5; continue; }
+    const ch = annotated[i];
+    if (annotated[i + 1] === '(') {
+      const closeIdx = annotated.indexOf(')', i + 2);
+      if (closeIdx !== -1) {
+        const bpRaw = annotated.slice(i + 2, closeIdx);
+        out += formatCharRuby(ch, bpRaw);
+        i = closeIdx + 1;
+        continue;
+      }
+    }
+    out += ch === ' ' ? '<span class="zy-gap"></span>' : escapeHtml(ch);
+    i++;
+  }
+  return out;
+}
+
+function formatCharRuby(ch, bp) {
+  let light = '';
+  let tone = '';
+  let phones = String(bp || '');
+  if (phones.startsWith('˙')) {
+    light = '˙';
+    phones = phones.slice(1);
+  }
+  const last = phones.slice(-1);
+  if (last === 'ˊ' || last === 'ˇ' || last === 'ˋ') {
+    tone = last;
+    phones = phones.slice(0, -1);
+  }
+  const phoneSpans = phones.split('').map(p => `<span>${p}</span>`).join('');
+  return `<span class="zy"><span class="zy-ch">${escapeHtml(ch)}</span><span class="zy-bp" aria-hidden="true">${light ? `<span class="zy-dt">${light}</span>` : ''}<span class="zy-ph">${phoneSpans}</span>${tone ? `<span class="zy-tm">${tone}</span>` : ''}</span></span>`;
+}
+
+function stripAnnotated(annotated) {
+  return annotated.replace(/\([^)]*\)/g, '').replace(/<\/?em>/g, '');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function hydrateZhuyin() {
+  const nodes = document.querySelectorAll('[data-zy]');
+  nodes.forEach(el => {
+    const raw = el.getAttribute('data-zy');
+    if (raw) {
+      el.setAttribute('aria-label', stripAnnotated(raw));
+      el.innerHTML = toRubyHtml(raw);
+    }
+  });
+}
+
+// === SPEECH SYNTHESIS (zh-TW) ===
+let activeSpeakBtn = null;
+function speakText(text, btn) {
+  if (!('speechSynthesis' in window)) {
+    showCertMsg(`此(ㄘˇ)裝(ㄓㄨㄤ)置(ㄓˋ)不(ㄅㄨˋ)支(ㄓ)援(ㄩㄢˊ)語(ㄩˇ)音(ㄧㄣ)朗(ㄌㄤˇ)讀(ㄉㄨˊ)，可(ㄎㄜˇ)以(ㄧˇ)請(ㄑㄧㄥˇ)家(ㄐㄧㄚ)長(ㄓㄤˇ)或(ㄏㄨㄛˋ)老(ㄌㄠˇ)師(ㄕ)陪(ㄆㄟˊ)你(ㄋㄧˇ)一(ㄧ)起(ㄑㄧˇ)念(ㄋㄧㄢˋ)喔(˙ㄛ)！`, 'hint');
+    return;
+  }
+  const synth = window.speechSynthesis;
+  if (activeSpeakBtn === btn && synth.speaking) {
+    synth.cancel();
+    btn.classList.remove('speaking');
+    activeSpeakBtn = null;
+    return;
+  }
+  synth.cancel();
+  if (activeSpeakBtn) activeSpeakBtn.classList.remove('speaking');
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'zh-TW';
+  utter.rate = 0.88;
+  utter.pitch = 1.05;
+  if (btn) {
+    btn.classList.add('speaking');
+    activeSpeakBtn = btn;
+    utter.onend = () => { btn.classList.remove('speaking'); activeSpeakBtn = null; };
+    utter.onerror = () => { btn.classList.remove('speaking'); activeSpeakBtn = null; };
+  }
+  synth.speak(utter);
+}
+
+const STAGE_SCRIPTS = {
+  1: `第1關，圖書館的聲音與禮儀。優雅的愛閱者會輕聲細語、腳步輕輕走、不奔跑追逐，安靜專心看書。記得不帶食物和飲料進館，椅子輕拉輕放，讓每個人都能快樂閱讀！`,
+  2: `第2關，愛書小超人。書本是大家共享的寶貝，我們要洗手再摸書，輕輕翻頁不折角，不在書上塗鴉或撕破書頁。發現書本破掉，要告訴圖書館老師修補。`,
+  3: `第3關，借書還書大作戰。每天下課可以借書，每人可以借3本書，借期是2個星期。沒有電腦登錄不能把書帶走！看完書有服務人員放服務台還書區，沒有人時投入還書口，別放回書櫃。準時還書才能再借喔！`,
+  4: `第4關，猜一猜！書插小精靈。借閱時抽書前，按座號拿同色書插放入原本的位置，再把書拿到閱讀區看。看完書放回書插的原位，再把書插抽出放回書插架。`,
+  5: `第5關，動手做！我的書插小精靈。看看九德國小、仁美國小、土城國小的創意書插，再輸入你的座號、選喜歡的顏色和圖案，設計自己的書插小精靈吧！`
+};
+
+function speakHero(btn) {
+  speakText(`歡迎來到圖書館小當家：書插小精靈大冒險！一起完成五個挑戰，學會借還書與使用書插，收集五顆星星領取證書吧！`, btn);
+}
+
+function speakStage(num, btn) {
+  speakText(STAGE_SCRIPTS[num] || '', btn);
+}
+
+// === APP STATE ===
+const DEFAULT_STATE = {
+  stars: [false, false, false, false, false],
+  sort3Slots: [null, null, null, null],
+  quiz3Done: false,
+  seatNum: 1,
+  bmColor: 'var(--primary)',
+  bmIcon: 'bear',
+  studentName: '',
+  missions: [false, false]
+};
+
+let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (e) {}
+}
+
+// === QUIZ DATA ===
+const QUIZZES = {
+  1: {
+    prompt: `小(ㄒㄧㄠˇ)偵(ㄓㄣ)探(ㄊㄢˋ)測(ㄘㄜˋ)驗(ㄧㄢˋ)：在(ㄗㄞˋ)圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)看(ㄎㄢˋ)到(ㄉㄠˋ)好(ㄏㄠˇ)朋(ㄆㄥˊ)友(ㄧㄡˇ)，哪(ㄋㄚˇ)一(ㄧ)種(ㄓㄨㄥˇ)做(ㄗㄨㄛˋ)法(ㄈㄚˇ)才(ㄘㄞˊ)是(ㄕˋ)「優(ㄧㄡ)雅(ㄧㄚˇ)的(˙ㄉㄜ)愛(ㄞˋ)閱(ㄩㄝˋ)者(ㄓㄜˇ)」呢(˙ㄋㄜ)？`,
+    speak: `小偵探測驗：在圖書館看到好朋友，哪一種做法才是優雅的愛閱者呢？選項一：大聲喊朋友名字並跑過去。選項二：輕輕走過去，小聲打招呼後一起看書。選項三：拿出零食請朋友吃。`,
+    options: [
+      { label: `大(ㄉㄚˋ)聲(ㄕㄥ)喊(ㄏㄢˇ)朋(ㄆㄥˊ)友(ㄧㄡˇ)名(ㄇㄧㄥˊ)字(ㄗˋ)並(ㄅㄧㄥˋ)跑(ㄆㄠˇ)過(ㄍㄨㄛˋ)去(ㄑㄩˋ)`, ok: false, hint: `大(ㄉㄚˋ)聲(ㄕㄥ)喊(ㄏㄢˇ)和(ㄏㄢˋ)奔(ㄅㄣ)跑(ㄆㄠˇ)會(ㄏㄨㄟˋ)嚇(ㄒㄧㄚˋ)到(ㄉㄠˋ)正(ㄓㄥˋ)在(ㄗㄞˋ)看(ㄎㄢˋ)書(ㄕㄨ)的(˙ㄉㄜ)同(ㄊㄨㄥˊ)學(ㄒㄩㄝˊ)喔(˙ㄛ)，再(ㄗㄞˋ)選(ㄒㄩㄢˇ)一(ㄧ)次(ㄘˋ)！` },
+      { label: `輕(ㄑㄧㄥ)輕(ㄑㄧㄥ)走(ㄗㄡˇ)過(ㄍㄨㄛˋ)去(ㄑㄩˋ)，小(ㄒㄧㄠˇ)聲(ㄕㄥ)打(ㄉㄚˇ)招(ㄓㄠ)呼(ㄏㄨ)後(ㄏㄡˋ)一(ㄧ)起(ㄑㄧˇ)看(ㄎㄢˋ)書(ㄕㄨ)`, ok: true, msg: `太(ㄊㄞˋ)棒(ㄅㄤˋ)了(˙ㄌㄜ)！輕(ㄑㄧㄥ)聲(ㄕㄥ)慢(ㄇㄢˋ)步(ㄅㄨˋ)真(ㄓㄣ)優(ㄧㄡ)雅(ㄧㄚˇ)，你(ㄋㄧˇ)獲(ㄏㄨㄛˋ)得(ㄉㄜˊ)第(ㄉㄧˋ)1顆(ㄎㄜ)星(ㄒㄧㄥ)星(ㄒㄧㄥ)！` },
+      { label: `拿(ㄋㄚˊ)出(ㄔㄨ)零(ㄌㄧㄥˊ)食(ㄕˊ)請(ㄑㄧㄥˇ)朋(ㄆㄥˊ)友(ㄧㄡˇ)吃(ㄔ)`, ok: false, hint: `食(ㄕˊ)物(ㄨˋ)碎(ㄙㄨㄟˋ)屑(ㄒㄧㄝˋ)會(ㄏㄨㄟˋ)弄(ㄋㄨㄥˋ)髒(ㄗㄤ)書(ㄕㄨ)本(ㄅㄣˇ)和(ㄏㄢˋ)吸(ㄒㄧ)引(ㄧㄣˇ)小(ㄒㄧㄠˇ)蟲(ㄔㄨㄥˊ)喔(˙ㄛ)，再(ㄗㄞˋ)想(ㄒㄧㄤˇ)一(ㄧ)想(ㄒㄧㄤˇ)！` }
+    ]
+  },
+  2: {
+    prompt: `愛(ㄞˋ)書(ㄕㄨ)小(ㄒㄧㄠˇ)考(ㄎㄠˇ)：看(ㄎㄢˋ)書(ㄕㄨ)看(ㄎㄢˋ)到(ㄉㄠˋ)一(ㄧ)半(ㄅㄢˋ)要(ㄧㄠˋ)離(ㄌㄧˊ)開(ㄎㄞ)，怎(ㄗㄣˇ)麼(˙ㄇㄜ)做(ㄗㄨㄛˋ)才(ㄘㄞˊ)會(ㄏㄨㄟˋ)讓(ㄖㄤˋ)書(ㄕㄨ)本(ㄅㄣˇ)開(ㄎㄞ)心(ㄒㄧㄣ)？`,
+    speak: `愛書小考：看書看到一半要離開，怎麼做才會讓書本開心？選項一：把書頁折一個三角形做記號。選項二：輕輕放書籤，或把書合起來放好。選項三：用彩色筆在書上畫記號。`,
+    options: [
+      { label: `把(ㄅㄚˇ)書(ㄕㄨ)頁(ㄧㄝˋ)折(ㄓㄜˊ)一(ㄧ)個(˙ㄍㄜ)三(ㄙㄢ)角(ㄐㄧㄠˇ)形(ㄒㄧㄥˊ)做(ㄗㄨㄛˋ)記(ㄐㄧˋ)號(ㄏㄠˋ)`, ok: false, hint: `折(ㄓㄜˊ)角(ㄐㄧㄠˇ)會(ㄏㄨㄟˋ)讓(ㄖㄤˋ)書(ㄕㄨ)頁(ㄧㄝˋ)痛(ㄊㄨㄥˋ)痛(ㄊㄨㄥˋ)的(˙ㄉㄜ)喔(˙ㄛ)，試(ㄕˋ)試(ㄕˋ)另(ㄌㄧㄥˋ)一(ㄧ)個(˙ㄍㄜ)方(ㄈㄤ)法(ㄈㄚˇ)！` },
+      { label: `輕(ㄑㄧㄥ)輕(ㄑㄧㄥ)夾(ㄐㄧㄚˊ)書(ㄕㄨ)籤(ㄑㄧㄢ)，或(ㄏㄨㄛˋ)把(ㄅㄚˇ)書(ㄕㄨ)合(ㄏㄜˊ)起(ㄑㄧˇ)來(ㄌㄞˊ)放(ㄈㄤˋ)好(ㄏㄠˇ)`, ok: true, msg: `答(ㄉㄚˊ)對(ㄉㄨㄟˋ)了(˙ㄌㄜ)！你(ㄋㄧˇ)是(ㄕˋ)溫(ㄨㄣ)柔(ㄖㄡˊ)的(˙ㄉㄜ)愛(ㄞˋ)書(ㄕㄨ)小(ㄒㄧㄠˇ)超(ㄔㄠ)人(ㄖㄣˊ)，獲(ㄏㄨㄛˋ)得(ㄉㄜˊ)第(ㄉㄧˋ)2顆(ㄎㄜ)星(ㄒㄧㄥ)星(ㄒㄧㄥ)！` },
+      { label: `用(ㄩㄥˋ)彩(ㄘㄞˇ)色(ㄙㄜˋ)筆(ㄅㄧˇ)在(ㄗㄞˋ)書(ㄕㄨ)上(ㄕㄤˋ)畫(ㄏㄨㄚˋ)記(ㄐㄧˋ)號(ㄏㄠˋ)`, ok: false, hint: `圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)的(˙ㄉㄜ)書(ㄕㄨ)要(ㄧㄠˋ)留(ㄌㄧㄡˊ)給(ㄍㄟˇ)大(ㄉㄚˋ)家(ㄐㄧㄚ)看(ㄎㄢˋ)，不(ㄅㄨˋ)能(ㄋㄥˊ)塗(ㄊㄨˊ)鴉(ㄧㄚ)喔(˙ㄛ)！` }
+    ]
+  },
+  3: {
+    prompt: `借(ㄐㄧㄝˋ)還(ㄏㄨㄢˊ)書(ㄕㄨ)小(ㄒㄧㄠˇ)考(ㄎㄠˇ)：每(ㄇㄟˇ)人(ㄖㄣˊ)一(ㄧ)次(ㄘˋ)可(ㄎㄜˇ)以(ㄧˇ)借(ㄐㄧㄝˋ)幾(ㄐㄧˇ)本(ㄅㄣˇ)書(ㄕㄨ)？借(ㄐㄧㄝˋ)期(ㄑㄧˊ)是(ㄕˋ)多(ㄉㄨㄛ)久(ㄐㄧㄡˇ)呢(˙ㄋㄜ)？`,
+    speak: `借還書小考：每人一次可以借幾本書？借期是多久呢？選項一：借3本書，借期2個星期。選項二：借10本書，想看多久都可以。選項三：不用登記就能帶回家。`,
+    options: [
+      { label: `借(ㄐㄧㄝˋ)3本(ㄅㄣˇ)書(ㄕㄨ)，借(ㄐㄧㄝˋ)期(ㄑㄧˊ)2個(˙ㄍㄜ)星(ㄒㄧㄥ)期(ㄑㄧˊ)`, ok: true, msg: `好(ㄏㄠˇ)聰(ㄘㄨㄥ)明(ㄇㄧㄥˊ)！3本(ㄅㄣˇ)書(ㄕㄨ)借(ㄐㄧㄝˋ)2週(ㄓㄡ)，準(ㄓㄨㄣˇ)時(ㄕˊ)還(ㄏㄨㄢˊ)書(ㄕㄨ)最(ㄗㄨㄟˋ)棒(ㄅㄤˋ)了(˙ㄌㄜ)！獲(ㄏㄨㄛˋ)得(ㄉㄜˊ)第(ㄉㄧˋ)3顆(ㄎㄜ)星(ㄒㄧㄥ)星(ㄒㄧㄥ)！` },
+      { label: `借(ㄐㄧㄝˋ)10本(ㄅㄣˇ)書(ㄕㄨ)，想(ㄒㄧㄤˇ)看(ㄎㄢˋ)多(ㄉㄨㄛ)久(ㄐㄧㄡˇ)都(ㄉㄡ)可(ㄎㄜˇ)以(ㄧˇ)`, ok: false, hint: `哇(ㄨㄚ)，10本(ㄅㄣˇ)太(ㄊㄞˋ)重(ㄓㄨㄥˋ)了(˙ㄌㄜ)！記(ㄐㄧˋ)得(˙ㄉㄜ)是(ㄕˋ)3本(ㄅㄣˇ)書(ㄕㄨ)、2個(˙ㄍㄜ)星(ㄒㄧㄥ)期(ㄑㄧˊ)喔(˙ㄛ)！` },
+      { label: `不(ㄅㄨˋ)用(ㄩㄥˋ)登(ㄉㄥ)記(ㄐㄧˋ)就(ㄐㄧㄡˋ)能(ㄋㄥˊ)帶(ㄉㄞˋ)回(ㄏㄨㄟˊ)家(ㄐㄧㄚ)`, ok: false, hint: `一(ㄧ)定(ㄉㄧㄥˋ)要(ㄧㄠˋ)到(ㄉㄠˋ)服(ㄈㄨˊ)務(ㄨˋ)台(ㄊㄞˊ)辦(ㄅㄢˋ)電(ㄉㄧㄢˋ)腦(ㄋㄠˇ)登(ㄉㄥ)錄(ㄌㄨˋ)，才(ㄘㄞˊ)能(ㄋㄥˊ)把(ㄅㄚˇ)書(ㄕㄨ)帶(ㄉㄞˋ)走(ㄗㄡˇ)喔(˙ㄛ)！` }
+    ]
+  },
+  4: {
+    prompt: `書(ㄕㄨ)插(ㄔㄚ)小(ㄒㄧㄠˇ)考(ㄎㄠˇ)：看(ㄎㄢˋ)完(ㄨㄢˊ)書(ㄕㄨ)並(ㄅㄧㄥˋ)把(ㄅㄚˇ)書(ㄕㄨ)放(ㄈㄤˋ)回(ㄏㄨㄟˊ)書(ㄕㄨ)櫃(ㄍㄨㄟˋ)原(ㄩㄢˊ)處(ㄔㄨˋ)後(ㄏㄡˋ)，書(ㄕㄨ)插(ㄔㄚ)要(ㄧㄠˋ)怎(ㄗㄣˇ)麼(˙ㄇㄜ)辦(ㄅㄢˋ)呢(˙ㄋㄜ)？`,
+    speak: `書插小考：看完書並把書放回書櫃原處後，書插要怎麼辦呢？選項一：留在書架裡不用拿。選項二：抽出書插，放回書插架或書插櫃。選項三：帶回教室玩。`,
+    options: [
+      { label: `留(ㄌㄧㄡˊ)在(ㄗㄞˋ)書(ㄕㄨ)架(ㄐㄧㄚˋ)裡(ㄌㄧˇ)不(ㄅㄨˋ)用(ㄩㄥˋ)拿(ㄋㄚˊ)`, ok: false, hint: `如(ㄖㄨˊ)果(ㄍㄨㄛˇ)忘(ㄨㄤˋ)記(ㄐㄧˋ)拿(ㄋㄚˊ)走(ㄗㄡˇ)，書(ㄕㄨ)插(ㄔㄚ)小(ㄒㄧㄠˇ)精(ㄐㄧㄥ)靈(ㄌㄧㄥˊ)會(ㄏㄨㄟˋ)迷(ㄇㄧˊ)路(ㄌㄨˋ)喔(˙ㄛ)，再(ㄗㄞˋ)看(ㄎㄢˋ)看(ㄎㄢˋ)步(ㄅㄨˋ)驟(ㄗㄡˋ)4！` },
+      { label: `抽(ㄔㄡ)出(ㄔㄨ)書(ㄕㄨ)插(ㄔㄚ)，放(ㄈㄤˋ)回(ㄏㄨㄟˊ)書(ㄕㄨ)插(ㄔㄚ)架(ㄐㄧㄚˋ)（書(ㄕㄨ)插(ㄔㄚ)櫃(ㄍㄨㄟˋ)）`, ok: true, msg: `正(ㄓㄥˋ)確(ㄑㄩㄝˋ)！書(ㄕㄨ)本(ㄅㄣˇ)和(ㄏㄢˋ)書(ㄕㄨ)插(ㄔㄚ)都(ㄉㄡ)回(ㄏㄨㄟˊ)家(ㄐㄧㄚ)了(˙ㄌㄜ)，獲(ㄏㄨㄛˋ)得(ㄉㄜˊ)第(ㄉㄧˋ)4顆(ㄎㄜ)星(ㄒㄧㄥ)星(ㄒㄧㄥ)！` },
+      { label: `帶(ㄉㄞˋ)回(ㄏㄨㄟˊ)教(ㄐㄧㄠˋ)室(ㄕˋ)玩(ㄨㄢˊ)`, ok: false, hint: `書(ㄕㄨ)插(ㄔㄚ)要(ㄧㄠˋ)留(ㄌㄧㄡˊ)在(ㄗㄞˋ)圖(ㄊㄨˊ)書(ㄕㄨ)館(ㄍㄨㄢˇ)幫(ㄅㄤ)大(ㄉㄚˋ)家(ㄐㄧㄚ)看(ㄎㄢˋ)守(ㄕㄡˇ)書(ㄕㄨ)本(ㄅㄣˇ)喔(˙ㄛ)！` }
+    ]
+  }
+};
+
+function renderQuizzes() {
+  [1, 2, 3, 4].forEach(qNum => {
+    const box = document.getElementById(`quiz-${qNum}`);
+    if (!box) return;
+    const q = QUIZZES[qNum];
+    const optsHtml = q.options.map((o, idx) =>
+      `<button type="button" class="option-btn" id="q${qNum}-opt-${idx}" onclick="answerQuiz(${qNum}, ${idx})">${toRubyHtml(o.label)}</button>`
+    ).join('');
+    box.innerHTML = `
+      <div class="quiz-header">
+        <strong>${toRubyHtml(q.prompt)}</strong>
+        <button type="button" class="btn btn-speak" onclick="speakQuiz(${qNum}, this)">${toRubyHtml(`朗(ㄌㄤˇ)讀(ㄉㄨˊ)題(ㄊㄧˊ)目(ㄇㄨˋ)`)}</button>
+      </div>
+      <div class="quiz-options">${optsHtml}</div>
+      <div class="feedback-banner" id="q${qNum}-fb"></div>
+    `;
+  });
+}
+
+function speakQuiz(qNum, btn) {
+  const q = QUIZZES[qNum];
+  if (q) speakText(q.speak, btn);
+}
+
+function answerQuiz(qNum, idx) {
+  const q = QUIZZES[qNum];
+  const opt = q.options[idx];
+  const fb = document.getElementById(`q${qNum}-fb`);
+  q.options.forEach((_, i) => {
+    const b = document.getElementById(`q${qNum}-opt-${i}`);
+    if (b) b.classList.remove('correct', 'try-again');
+  });
+  const btn = document.getElementById(`q${qNum}-opt-${idx}`);
+  if (opt.ok) {
+    if (btn) btn.classList.add('correct');
+    if (qNum === 3) {
+      appState.quiz3Done = true;
+      saveState();
+      if (!isSort3Correct()) {
+        if (fb) {
+          fb.className = 'feedback-banner show hint';
+          fb.innerHTML = toRubyHtml(`這(ㄓㄜˋ)題(ㄊㄧˊ)答(ㄉㄚˊ)對(ㄉㄨㄟˋ)了(˙ㄌㄜ)！別(ㄅㄧㄝˊ)忘(ㄨㄤˋ)了(˙ㄌㄜ)也(ㄧㄝˇ)把(ㄅㄚˇ)上(ㄕㄤˋ)面(ㄇㄧㄢˋ)的(˙ㄉㄜ)「借(ㄐㄧㄝˋ)書(ㄕㄨ)4步(ㄅㄨˋ)驟(ㄗㄡˋ)」排(ㄆㄞˊ)好(ㄏㄠˇ)，就(ㄐㄧㄡˋ)能(ㄋㄥˊ)拿(ㄋㄚˊ)到(ㄉㄠˋ)第(ㄉㄧˋ)3顆(ㄎㄜ)星(ㄒㄧㄥ)星(ㄒㄧㄥ)喔(˙ㄛ)！`);
+        }
+        speakText(`這題答對了！別忘了也把上面的借書四步驟排好，就能拿到第3顆星星喔！`);
+        return;
+      }
+    }
+    if (fb) {
+      fb.className = 'feedback-banner show ok';
+      fb.innerHTML = toRubyHtml(opt.msg);
+    }
+    earnStar(qNum - 1);
+    speakText(stripAnnotated(opt.msg));
+  } else {
+    if (btn) btn.classList.add('try-again');
+    if (fb) {
+      fb.className = 'feedback-banner show hint';
+      fb.innerHTML = toRubyHtml(opt.hint);
+    }
+    speakText(stripAnnotated(opt.hint));
+  }
+}
+
+// === LEVEL 3 SORTING ===
+const SORT3_ITEMS = [
+  { id: 0, order: 1, text: `到(ㄉㄠˋ)書(ㄕㄨ)櫃(ㄍㄨㄟˋ)找(ㄓㄠˇ)書(ㄕㄨ)，拿(ㄋㄚˊ)到(ㄉㄠˋ)服(ㄈㄨˊ)務(ㄨˋ)台(ㄊㄞˊ)排(ㄆㄞˊ)隊(ㄉㄨㄟˋ)` },
+  { id: 1, order: 2, text: `書(ㄕㄨ)籍(ㄐㄧˊ)正(ㄓㄥˋ)面(ㄇㄧㄢˋ)朝(ㄔㄠˊ)上(ㄕㄤˋ)，條(ㄊㄧㄠˊ)碼(ㄇㄚˇ)端(ㄉㄨㄢ)靠(ㄎㄠˋ)近(ㄐㄧㄣˋ)服(ㄈㄨˊ)務(ㄨˋ)人(ㄖㄣˊ)員(ㄩㄢˊ)` },
+  { id: 2, order: 3, text: `報(ㄅㄠˋ)班(ㄅㄢ)級(ㄐㄧˊ)座(ㄗㄨㄛˋ)號(ㄏㄠˋ)或(ㄏㄨㄛˋ)給(ㄍㄟˇ)借(ㄐㄧㄝˋ)書(ㄕㄨ)證(ㄓㄥˋ)，確(ㄑㄩㄝˋ)認(ㄖㄣˋ)螢(ㄧㄥˊ)幕(ㄇㄨˋ)姓(ㄒㄧㄥˋ)名(ㄇㄧㄥˊ)` },
+  { id: 3, order: 4, text: `登(ㄉㄥ)錄(ㄌㄨˋ)完(ㄨㄢˊ)說(ㄕㄨㄛ)「謝(ㄒㄧㄝˋ)謝(ㄒㄧㄝˋ)」，把(ㄅㄚˇ)書(ㄕㄨ)帶(ㄉㄞˋ)回(ㄏㄨㄟˊ)教(ㄐㄧㄠˋ)室(ㄕˋ)` }
+];
+const SORT3_SHUFFLED = [2, 0, 3, 1];
+
+function isSort3Correct() {
+  return appState.sort3Slots.every((val, idx) => val === idx);
+}
+
+function renderSort3() {
+  const slotsEl = document.getElementById('sort3-slots');
+  const poolEl = document.getElementById('sort3-pool');
+  const fbEl = document.getElementById('sort3-feedback');
+  if (!slotsEl || !poolEl) return;
+
+  slotsEl.innerHTML = appState.sort3Slots.map((itemId, sIdx) => {
+    const item = itemId !== null ? SORT3_ITEMS[itemId] : null;
+    return `<button type="button" class="sort-slot ${item ? 'filled' : ''}" onclick="removeSort3Slot(${sIdx})">
+      <span class="slot-num">${sIdx + 1}</span>
+      <span>${item ? toRubyHtml(item.text) : toRubyHtml(`點(ㄉㄧㄢˇ)下(ㄒㄧㄚˋ)方(ㄈㄤ)卡(ㄎㄚˇ)片(ㄆㄧㄢˋ)放(ㄈㄤˋ)入(ㄖㄨˋ)`)}</span>
+    </button>`;
+  }).join('');
+
+  const used = new Set(appState.sort3Slots.filter(x => x !== null));
+  poolEl.innerHTML = SORT3_SHUFFLED.map(id => {
+    const item = SORT3_ITEMS[id];
+    const isUsed = used.has(id);
+    return `<button type="button" class="sort-choice" ${isUsed ? 'disabled' : ''} onclick="pickSort3Item(${id})">
+      <span>${toRubyHtml(item.text)}</span>
+      <span class="badge">${isUsed ? toRubyHtml(`已(ㄧˇ)放(ㄈㄤˋ)入(ㄖㄨˋ)`) : toRubyHtml(`點(ㄉㄧㄢˇ)我(ㄨㄛˇ)`)}</span>
+    </button>`;
+  }).join('');
+
+  if (fbEl) {
+    if (appState.sort3Slots.every(x => x !== null)) {
+      if (isSort3Correct()) {
+        fbEl.className = 'feedback-banner show ok';
+        if (appState.quiz3Done) {
+          fbEl.innerHTML = toRubyHtml(`超(ㄔㄠ)級(ㄐㄧˊ)棒(ㄅㄤˋ)！借(ㄐㄧㄝˋ)書(ㄕㄨ)4步(ㄅㄨˋ)驟(ㄗㄡˋ)與(ㄩˇ)小(ㄒㄧㄠˇ)考(ㄎㄠˇ)都(ㄉㄡ)完(ㄨㄢˊ)成(ㄔㄥˊ)了(˙ㄌㄜ)，獲(ㄏㄨㄛˋ)得(ㄉㄜˊ)第(ㄉㄧˋ)3顆(ㄎㄜ)星(ㄒㄧㄥ)星(ㄒㄧㄥ)！`);
+        } else {
+          fbEl.innerHTML = toRubyHtml(`超(ㄔㄠ)級(ㄐㄧˊ)棒(ㄅㄤˋ)！借(ㄐㄧㄝˋ)書(ㄕㄨ)4步(ㄅㄨˋ)驟(ㄗㄡˋ)全(ㄑㄩㄢˊ)部(ㄅㄨˋ)排(ㄆㄞˊ)對(ㄉㄨㄟˋ)了(˙ㄌㄜ)！快(ㄎㄨㄞˋ)完(ㄨㄢˊ)成(ㄔㄥˊ)下(ㄒㄧㄚˋ)方(ㄈㄤ)小(ㄒㄧㄠˇ)考(ㄎㄠˇ)拿(ㄋㄚˊ)星(ㄒㄧㄥ)星(ㄒㄧㄥ)吧(˙ㄅㄚ)！`);
+        }
+      } else {
+        fbEl.className = 'feedback-banner show hint';
+        fbEl.innerHTML = toRubyHtml(`順(ㄕㄨㄣˋ)序(ㄒㄩˋ)差(ㄔㄚ)一(ㄧ)點(ㄉㄧㄢˇ)點(ㄉㄧㄢˇ)喔(˙ㄛ)！可(ㄎㄜˇ)以(ㄧˇ)點(ㄉㄧㄢˇ)擊(ㄐㄧˊ)上(ㄕㄤˋ)面(ㄇㄧㄢˋ)格(ㄍㄜˊ)子(˙ㄗ)退(ㄊㄨㄟˋ)回(ㄏㄨㄟˊ)，想(ㄒㄧㄤˇ)想(ㄒㄧㄤˇ)：先(ㄒㄧㄢ)找(ㄓㄠˇ)書(ㄕㄨ)排(ㄆㄞˊ)隊(ㄉㄨㄟˋ)→條(ㄊㄧㄠˊ)碼(ㄇㄚˇ)朝(ㄔㄠˊ)服(ㄈㄨˊ)務(ㄨˋ)員(ㄩㄢˊ)→報(ㄅㄠˋ)座(ㄗㄨㄛˋ)號(ㄏㄠˋ)→說(ㄕㄨㄛ)謝(ㄒㄧㄝˋ)謝(ㄒㄧㄝˋ)帶(ㄉㄞˋ)走(ㄗㄡˇ)！`);
+      }
+    } else {
+      fbEl.className = 'feedback-banner';
+    }
+  }
+}
+
+function pickSort3Item(id) {
+  const emptyIdx = appState.sort3Slots.findIndex(x => x === null);
+  if (emptyIdx === -1) return;
+  appState.sort3Slots[emptyIdx] = id;
+  if (isSort3Correct() && appState.quiz3Done) {
+    earnStar(2);
+    speakText(`太棒了！借書四步驟與小考都完成了，獲得第3顆星星！`);
+  }
+  renderSort3();
+  saveState();
+}
+
+function removeSort3Slot(slotIdx) {
+  if (appState.sort3Slots[slotIdx] === null) return;
+  appState.sort3Slots[slotIdx] = null;
+  renderSort3();
+  saveState();
+}
+
+function resetSort3() {
+  appState.sort3Slots = [null, null, null, null];
+  renderSort3();
+  saveState();
+}
+
+// === LEVEL 4 RIDDLE ===
+function revealRiddle() {
+  const ans = document.getElementById('riddle-answer');
+  if (ans) ans.classList.add('show');
+  speakText('答案揭曉：它叫書插！看完書時，看到書插就能幫書本找回原來的家！');
+}
+
+// === LEVEL 5 WORKSHOP ===
+const BM_COLORS = [
+  { id: 'var(--primary)', name: `粉(ㄈㄣˇ)紅(ㄏㄨㄥˊ)` },
+  { id: 'var(--secondary)', name: `葡(ㄆㄨˊ)萄(ㄊㄠˊ)紫(ㄗˇ)` },
+  { id: 'var(--tertiary)', name: `天(ㄊㄧㄢ)空(ㄎㄨㄥ)藍(ㄌㄢˊ)` },
+  { id: 'var(--data-4)', name: `暖(ㄋㄨㄢˇ)陽(ㄧㄤˊ)橘(ㄐㄩˊ)` },
+  { id: 'var(--positive)', name: `森(ㄙㄣ)林(ㄌㄧㄣˊ)綠(ㄌㄩˋ)` }
+];
+const BM_ICONS = [
+  { id: 'bear', name: `小(ㄒㄧㄠˇ)熊(ㄒㄩㄥˊ)` },
+  { id: 'star', name: `星(ㄒㄧㄥ)星(ㄒㄧㄥ)` },
+  { id: 'rocket', name: `火(ㄏㄨㄛˇ)箭(ㄐㄧㄢˋ)` },
+  { id: 'flower', name: `小(ㄒㄧㄠˇ)花(ㄏㄨㄚ)` }
+];
+
+function renderWorkshopControls() {
+  const cWrap = document.getElementById('color-chips');
+  const iWrap = document.getElementById('icon-chips');
+  const seatEl = document.getElementById('seat-input');
+  if (seatEl) seatEl.value = appState.seatNum;
+
+  if (cWrap) {
+    cWrap.innerHTML = BM_COLORS.map(c =>
+      `<button type="button" class="chip-btn ${appState.bmColor === c.id ? 'active' : ''}" onclick="selectBmColor('${c.id}')">
+        <span class="swatch" style="background:${c.id};"></span>${toRubyHtml(c.name)}
+      </button>`
+    ).join('');
+  }
+  if (iWrap) {
+    iWrap.innerHTML = BM_ICONS.map(ic =>
+      `<button type="button" class="chip-btn ${appState.bmIcon === ic.id ? 'active' : ''}" onclick="selectBmIcon('${ic.id}')">
+        ${toRubyHtml(ic.name)}
+      </button>`
+    ).join('');
+  }
+  drawBookmarkSvg();
+}
+
+function selectBmColor(c) {
+  appState.bmColor = c;
+  renderWorkshopControls();
+  saveState();
+}
+
+function selectBmIcon(ic) {
+  appState.bmIcon = ic;
+  renderWorkshopControls();
+  saveState();
+}
+
+function updateBookmarkDesign() {
+  const el = document.getElementById('seat-input');
+  if (!el) return;
+  let v = parseInt(el.value, 10);
+  if (isNaN(v) || v < 1) v = 1;
+  if (v > 35) v = 35;
+  appState.seatNum = v;
+  drawBookmarkSvg();
+  saveState();
+}
+
+function drawBookmarkSvg() {
+  const svg = document.getElementById('bookmark-svg');
+  if (!svg) return;
+  const c = (appState.bmColor && appState.bmColor.startsWith('var(')) ? appState.bmColor : 'var(--primary)';
+  const seat = String(appState.seatNum).padStart(2, '0');
+  let topper = '';
+  if (appState.bmIcon === 'bear') {
+    topper = `<circle cx="62" cy="40" r="14" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/>
+              <circle cx="118" cy="40" r="14" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/>
+              <circle cx="90" cy="64" r="34" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/>`;
+  } else if (appState.bmIcon === 'star') {
+    topper = `<polygon points="90,22 101,47 128,50 107,68 113,95 90,81 67,95 73,68 52,50 79,47" fill="var(--warning-bg)" stroke="var(--on-surface)" stroke-width="3"/>`;
+  } else if (appState.bmIcon === 'rocket') {
+    topper = `<path d="M90 18 C115 38 118 75 110 92 L70 92 C62 75 65 38 90 18 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/>`;
+  } else {
+    topper = `<circle cx="90" cy="36" r="16" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+              <circle cx="64" cy="58" r="16" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+              <circle cx="116" cy="58" r="16" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="2.5"/>
+              <circle cx="90" cy="60" r="24" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/>`;
+  }
+
+  svg.innerHTML = `
+    <rect x="66" y="76" width="48" height="168" rx="24" fill="${c}" stroke="var(--on-surface)" stroke-width="3"/>
+    ${topper}
+    <text x="90" y="70" text-anchor="middle" font-size="22" font-weight="900" fill="var(--on-surface)">${seat}</text>
+    <text x="90" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-primary)" style="writing-mode:vertical-rl;">我的書插</text>
+  `;
+}
+
+function speakBookmarkDesign(btn) {
+  const colorName = stripAnnotated((BM_COLORS.find(x => x.id === appState.bmColor) || BM_COLORS[0]).name);
+  const iconName = stripAnnotated((BM_ICONS.find(x => x.id === appState.bmIcon) || BM_ICONS[0]).name);
+  speakText(`我的書插小精靈是${appState.seatNum}號，${colorName}的${iconName}書插！`, btn);
+}
+
+function completeStage5() {
+  earnStar(4);
+  const fb = document.getElementById('stage5-feedback');
+  if (fb) {
+    fb.className = 'feedback-banner show ok';
+    fb.innerHTML = toRubyHtml(`太(ㄊㄞˋ)美(ㄇㄟˇ)了(˙ㄌㄜ)！${appState.seatNum}號(ㄏㄠˋ)專(ㄓㄨㄢ)屬(ㄕㄨˇ)書(ㄕㄨ)插(ㄔㄚ)設(ㄕㄜˋ)計(ㄐㄧˋ)完(ㄨㄢˊ)成(ㄔㄥˊ)，獲(ㄏㄨㄛˋ)得(ㄉㄜˊ)第(ㄉㄧˋ)5顆(ㄎㄜ)星(ㄒㄧㄥ)星(ㄒㄧㄥ)！快(ㄎㄨㄞˋ)去(ㄑㄩˋ)下(ㄒㄧㄚˋ)面(ㄇㄧㄢˋ)領(ㄌㄧㄥˇ)取(ㄑㄩˇ)證(ㄓㄥˋ)書(ㄕㄨ)吧(˙ㄅㄚ)！`);
+  }
+  speakText(`太美了！${appState.seatNum}號專屬書插設計完成，獲得第5顆星星！快去下面領取證書吧！`);
+}
+
+// === STARS & CERTIFICATE ===
+function starSvg(earned) {
+  const fill = earned ? 'var(--data-4)' : 'var(--outline-variant)';
+  return `<svg class="star-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,21.5 12,17.8 5.8,21.5 7.5,14.5 2,9.5 9,9" fill="${fill}"/></svg>`;
+}
+
+function earnStar(idx) {
+  appState.stars[idx] = true;
+  renderProgress();
+  saveState();
+}
+
+function renderProgress() {
+  const count = appState.stars.filter(Boolean).length;
+  const label = document.getElementById('star-count-label');
+  if (label) {
+    const raw = `已(ㄧˇ)收(ㄕㄡ)集(ㄐㄧˊ) ${count} / 5 顆(ㄎㄜ)星(ㄒㄧㄥ)星(ㄒㄧㄥ)`;
+    label.innerHTML = toRubyHtml(raw);
+  }
+  const fill = document.getElementById('progress-fill');
+  if (fill) fill.style.width = `${(count / 5) * 100}%`;
+
+  const pills = document.getElementById('star-pills');
+  if (pills) {
+    pills.innerHTML = appState.stars.map((earned, idx) =>
+      `<button type="button" class="star-pill ${earned ? 'earned' : ''}" onclick="jumpToStage(${idx + 1})">
+        ${starSvg(earned)}<span>${toRubyHtml(`第(ㄉㄧˋ)${idx + 1}關(ㄍㄨㄢ)`)}</span>
+      </button>`
+    ).join('');
+  }
+
+  const certStars = document.getElementById('cert-stars-row');
+  if (certStars) {
+    certStars.innerHTML = appState.stars.map(e => starSvg(e)).join('');
+  }
+
+  const nameDisplay = document.getElementById('cert-name-display');
+  if (nameDisplay) {
+    const nm = appState.studentName.trim();
+    nameDisplay.innerHTML = nm ? escapeHtml(nm) : toRubyHtml(`小(ㄒㄧㄠˇ)小(ㄒㄧㄠˇ)愛(ㄞˋ)閱(ㄩㄝˋ)者(ㄓㄜˇ)`);
+  }
+  const nameInput = document.getElementById('student-name');
+  if (nameInput && nameInput.value !== appState.studentName) {
+    nameInput.value = appState.studentName;
+  }
+
+  const dateEl = document.getElementById('cert-date-text');
+  if (dateEl) {
+    const d = new Date();
+    dateEl.textContent = `${d.getFullYear()} / ${d.getMonth() + 1} / ${d.getDate()}`;
+  }
+
+  const m1 = document.getElementById('mission-1');
+  const m2 = document.getElementById('mission-2');
+  if (m1) m1.checked = !!appState.missions[0];
+  if (m2) m2.checked = !!appState.missions[1];
+}
+
+function jumpToStage(n) {
+  const target = document.getElementById(`stage-${n}`);
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function updateStudentName(val) {
+  appState.studentName = val;
+  renderProgress();
+  saveState();
+}
+
+function toggleMission(num, checked) {
+  appState.missions[num - 1] = checked;
+  saveState();
+}
+
+function speakCertificate(btn) {
+  const nm = appState.studentName.trim() || '小小愛閱者';
+  const count = appState.stars.filter(Boolean).length;
+  speakText(`恭喜${nm}！你已經收集了${count}顆星星，完成圖書館小當家課程！記得課後用彩色筆製作實體紙板書插，並實際到圖書館借一本喜歡的書喔！`, btn);
+}
+
+function showCertMsg(annotated, type) {
+  const el = document.getElementById('cert-msg');
+  if (!el) return;
+  el.className = `feedback-banner show ${type}`;
+  el.innerHTML = toRubyHtml(annotated);
+}
+
+function downloadCertificatePng() {
+  const styles = getComputedStyle(document.documentElement);
+  const bg = styles.getPropertyValue('--background').trim();
+  const primary = styles.getPropertyValue('--primary').trim();
+  const secondary = styles.getPropertyValue('--secondary').trim();
+  const ink = styles.getPropertyValue('--on-surface').trim();
+  const starColor = styles.getPropertyValue('--data-4').trim();
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 960;
+  canvas.height = 600;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 960, 600);
+  ctx.strokeStyle = primary;
+  ctx.lineWidth = 10;
+  ctx.strokeRect(28, 28, 904, 544);
+
+  ctx.fillStyle = primary;
+  ctx.font = 'bold 38px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('圖書館小當家榮譽證書', 480, 115);
+
+  const nm = appState.studentName.trim() || '小小愛閱者';
+  ctx.fillStyle = ink;
+  ctx.font = 'bold 54px sans-serif';
+  ctx.fillText(nm, 480, 230);
+
+  ctx.strokeStyle = secondary;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(280, 255);
+  ctx.lineTo(680, 255);
+  ctx.stroke();
+
+  ctx.fillStyle = ink;
+  ctx.font = '26px sans-serif';
+  ctx.fillText('完成「圖1-1-1 瞭解圖書館的閱覽方式」五關挑戰', 480, 325);
+  const count = appState.stars.filter(Boolean).length;
+  ctx.fillStyle = starColor;
+  ctx.font = 'bold 34px sans-serif';
+  ctx.fillText(`收集星星：${count} / 5 顆`, 480, 400);
+
+  const d = new Date();
+  ctx.fillStyle = secondary;
+  ctx.font = '22px sans-serif';
+  ctx.fillText(`${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日`, 480, 490);
+
+  const dataUrl = typeof canvas.toDataURL === 'function' ? canvas.toDataURL('image/png') : '';
+  if (!dataUrl || typeof dataUrl !== 'string' || dataUrl.indexOf(',') === -1) {
+    showCertMsg(`證(ㄓㄥˋ)書(ㄕㄨ)已(ㄧˇ)準(ㄓㄨㄣˇ)備(ㄅㄟˋ)完(ㄨㄢˊ)成(ㄔㄥˊ)！可(ㄎㄜˇ)使(ㄕˇ)用(ㄩㄥˋ)螢(ㄧㄥˊ)幕(ㄇㄨˋ)截(ㄐㄧㄝˊ)圖(ㄊㄨˊ)保(ㄅㄠˇ)存(ㄘㄨㄣˊ)喔(˙ㄛ)！`, 'ok');
+    return;
+  }
+  const b64 = dataUrl.split(',')[1];
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: b64,
+      contentType: 'image/png',
+      encoding: 'base64',
+      filename: 'library-certificate.png'
+    });
+    showCertMsg(`已(ㄧˇ)下(ㄒㄧㄚˋ)載(ㄗㄞˋ)專(ㄓㄨㄢ)屬(ㄕㄨˇ)證(ㄓㄥˋ)書(ㄕㄨ)圖(ㄊㄨˊ)片(ㄆㄧㄢˋ)！`, 'ok');
+  } else {
+    const link = document.createElement('a');
+    link.href = dataUrl;
+    link.download = 'library-certificate.png';
+    link.click();
+    showCertMsg(`已(ㄧˇ)下(ㄒㄧㄚˋ)載(ㄗㄞˋ)專(ㄓㄨㄢ)屬(ㄕㄨˇ)證(ㄓㄥˋ)書(ㄕㄨ)圖(ㄊㄨˊ)片(ㄆㄧㄢˋ)！`, 'ok');
+  }
+}
+
+function resetProgress(btn) {
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.innerHTML = toRubyHtml(`再(ㄗㄞˋ)點(ㄉㄧㄢˇ)一(ㄧ)次(ㄘˋ)確(ㄑㄩㄝˋ)認(ㄖㄣˋ)重(ㄔㄨㄥˊ)設(ㄕㄜˋ)`);
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.innerHTML = toRubyHtml(`重(ㄔㄨㄥˊ)新(ㄒㄧㄣ)開(ㄎㄞ)始(ㄕˇ)闖(ㄔㄨㄤˇ)關(ㄍㄨㄢ)`);
+  appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  renderQuizzes();
+  renderSort3();
+  renderWorkshopControls();
+  renderProgress();
+  saveState();
+  const ans = document.getElementById('riddle-answer');
+  if (ans) ans.classList.remove('show');
+  const fb5 = document.getElementById('stage5-feedback');
+  if (fb5) fb5.className = 'feedback-banner';
+  showCertMsg(`已(ㄧˇ)重(ㄔㄨㄥˊ)新(ㄒㄧㄣ)開(ㄎㄞ)始(ㄕˇ)，加(ㄐㄧㄚ)油(ㄧㄡˊ)闖(ㄔㄨㄤˇ)關(ㄍㄨㄢ)吧(˙ㄅㄚ)！`, 'hint');
+}
+
+// === INIT ===
+async function initApp() {
+  hydrateZhuyin();
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        appState = Object.assign({}, DEFAULT_STATE, saved);
+        if (!Array.isArray(appState.stars) || appState.stars.length !== 5) appState.stars = [false, false, false, false, false];
+        if (!Array.isArray(appState.sort3Slots) || appState.sort3Slots.length !== 4) appState.sort3Slots = [null, null, null, null];
+        if (!Array.isArray(appState.missions) || appState.missions.length !== 2) appState.missions = [false, false];
+      }
+    }
+  } catch (e) {}
+
+  renderQuizzes();
+  renderSort3();
+  renderWorkshopControls();
+  renderProgress();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
